@@ -25,9 +25,17 @@
   <img src="https://img.shields.io/badge/ENGINE-UNITY%202018.2.19f1-222222?style=for-the-badge&logo=unity&logoColor=white" alt="Engine: Unity 2018.2.19f1">
 </div>
 
+## Announcement Teaser
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=ujvrI9PevsQ"><img src="assets/Teaser-Thumbnail.jpg" width="85%" alt="FANTASIAN Neo Dimension for PS Vita (Unofficial Fan Port) - Announcement Teaser"></a>
+  <br><br>
+  <a href="https://www.youtube.com/watch?v=ujvrI9PevsQ"><img src="https://img.shields.io/badge/YouTube-Watch%20Announcement%20Teaser-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the announcement teaser on YouTube"></a>
+</p>
+
 ## Contents
 
-[About](#about-the-project) · [Screenshots](#screenshots) · [Controls](#controls) · [Languages](#languages) · [Vita adaptations](#vita-adaptations) · [Installation](#installation) · [Reporting a bug](#reporting-a-bug) · [Tools and workflow](#tools-and-development-workflow) · [Building](docs/BUILDING.md) · [Credits](#credits) · [AI notice](#ai-notice) · [Disclaimer](#disclaimer)
+[Teaser](#announcement-teaser) · [About](#about-the-project) · [Screenshots](#screenshots) · [Controls](#controls) · [Languages](#languages) · [Vita adaptations](#vita-adaptations) · [Installation](#installation) · [Reporting a bug](#reporting-a-bug) · [Tools and workflow](#tools-and-development-workflow) · [Building](docs/BUILDING.md) · [Credits](#credits) · [AI notice](#ai-notice) · [Disclaimer](#disclaimer)
 
 ## About the project
 
