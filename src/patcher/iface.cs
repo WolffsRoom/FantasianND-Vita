@@ -1,0 +1,6 @@
+using System;using System.Linq;using Mono.Cecil;
+// Metodos abstratos/de interface sem implementacao na hierarquia (mudancas de contrato entre versoes).
+class I{static void Main(string[] a){var r=new DefaultAssemblyResolver();foreach(var d in a.Skip(1))r.AddSearchDirectory(d);var m=ModuleDefinition.ReadModule(a[0],new ReaderParameters{AssemblyResolver=r});int n=0,b=0;
+foreach(var t in m.GetTypes()){if(t.IsInterface||t.IsAbstract)continue;for(TypeDefinition c=t;c!=null;c=c.BaseType==null?null:c.BaseType.Resolve())foreach(var ii in c.Interfaces){var id=ii.InterfaceType.Resolve();foreach(var im in id.Methods){n++;bool ok=false;for(TypeDefinition k=t;k!=null&&!ok;k=k.BaseType==null?null:k.BaseType.Resolve())ok=k.Methods.Any(x=>x.Overrides.Any(o=>o.Name==im.Name)||(x.Name==im.Name&&x.Parameters.Count==im.Parameters.Count));if(!ok){b++;Console.WriteLine(t.FullName+" -> "+im.FullName);}}}
+for(TypeDefinition c=t.BaseType==null?null:t.BaseType.Resolve();c!=null;c=c.BaseType==null?null:c.BaseType.Resolve())foreach(var im in c.Methods.Where(x=>x.IsAbstract)){n++;bool ok=false;for(TypeDefinition k=t;k!=null&&k!=c&&!ok;k=k.BaseType.Resolve())ok=k.Methods.Any(x=>!x.IsAbstract&&x.Name==im.Name&&x.Parameters.Count==im.Parameters.Count);if(!ok){b++;Console.WriteLine(t.FullName+" => "+im.FullName);}}}
+Console.WriteLine("contratos "+n+" faltando "+b);}}

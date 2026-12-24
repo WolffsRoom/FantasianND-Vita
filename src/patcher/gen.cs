@@ -1,0 +1,6 @@
+// Campos serializados cujo tipo a Unity 2018 nao serializa: genericos que nao sao List<T>.
+using System;using System.Linq;using System.Collections.Generic;using Mono.Cecil;
+class K{static bool Ser(FieldDefinition f){return !f.IsStatic&&!f.IsNotSerialized&&!f.IsInitOnly&&!f.IsLiteral&&(f.IsPublic||f.CustomAttributes.Any(a=>a.AttributeType.Name=="SerializeField"));}
+static TypeReference El(TypeReference t){var g=t as GenericInstanceType;if(g!=null&&g.ElementType.FullName=="System.Collections.Generic.List`1")return El(g.GenericArguments[0]);var a=t as ArrayType;if(a!=null)return El(a.ElementType);return t;}
+static void Main(string[] a){var r=new DefaultAssemblyResolver();foreach(var d in a.Skip(1))r.AddSearchDirectory(d);var m=ModuleDefinition.ReadModule(a[0],new ReaderParameters{AssemblyResolver=r});
+foreach(var t in m.GetTypes())foreach(var f in t.Fields.Where(Ser)){var e=El(f.FieldType);if(e is GenericInstanceType){TypeDefinition d=null;try{d=e.Resolve();}catch{}if(d==null||d.IsInterface||d.BaseType!=null&&d.BaseType.Name=="MulticastDelegate"||d.Namespace.StartsWith("System"))continue;if(!d.IsSerializable&&!d.CustomAttributes.Any(x=>x.AttributeType.Name=="SerializableAttribute"))continue;Console.WriteLine(t.FullName+" . "+f.Name+" : "+f.FieldType.FullName);}}}}

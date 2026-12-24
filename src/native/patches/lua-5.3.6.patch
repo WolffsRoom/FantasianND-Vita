@@ -1,0 +1,238 @@
+--- a/lapi.c
++++ b/lapi.c
+@@ -70,7 +70,7 @@
+     return L->top + idx;
+   }
+   else if (idx == LUA_REGISTRYINDEX)
+-    return &G(L)->l_registry;
++    return &L->l_registry;
+   else {  /* upvalues */
+     idx = LUA_REGISTRYINDEX - idx;
+     api_check(L, idx <= MAXUPVAL + 1, "upvalue index too large");
+@@ -575,7 +575,7 @@
+   setthvalue(L, L->top, L);
+   api_incr_top(L);
+   lua_unlock(L);
+-  return (G(L)->mainthread == L);
++  return (L->principal == L);
+ }
+ 
+ 
+@@ -603,7 +603,7 @@
+ 
+ 
+ LUA_API int lua_getglobal (lua_State *L, const char *name) {
+-  Table *reg = hvalue(&G(L)->l_registry);
++  Table *reg = hvalue(&L->l_registry);
+   lua_lock(L);
+   return auxgetstr(L, luaH_getint(reg, LUA_RIDX_GLOBALS), name);
+ }
+@@ -708,7 +708,7 @@
+       mt = uvalue(obj)->metatable;
+       break;
+     default:
+-      mt = G(L)->mt[ttnov(obj)];
++      mt = L->principal->mts[ttnov(obj)];
+       break;
+   }
+   if (mt != NULL) {
+@@ -757,7 +757,7 @@
+ 
+ 
+ LUA_API void lua_setglobal (lua_State *L, const char *name) {
+-  Table *reg = hvalue(&G(L)->l_registry);
++  Table *reg = hvalue(&L->l_registry);
+   lua_lock(L);  /* unlock done in 'auxsetstr' */
+   auxsetstr(L, luaH_getint(reg, LUA_RIDX_GLOBALS), name);
+ }
+@@ -873,7 +873,7 @@
+       break;
+     }
+     default: {
+-      G(L)->mt[ttnov(obj)] = mt;
++      L->principal->mts[ttnov(obj)] = mt;
+       break;
+     }
+   }
+@@ -1001,7 +1001,7 @@
+     LClosure *f = clLvalue(L->top - 1);  /* get newly created function */
+     if (f->nupvalues >= 1) {  /* does it have an upvalue? */
+       /* get global table from registry */
+-      Table *reg = hvalue(&G(L)->l_registry);
++      Table *reg = hvalue(&L->l_registry);
+       const TValue *gt = luaH_getint(reg, LUA_RIDX_GLOBALS);
+       /* set global table as 1st upvalue of 'f' (may be LUA_ENV) */
+       setobj(L, f->upvals[0]->v, gt);
+--- a/ldo.c
++++ b/ldo.c
+@@ -115,9 +115,9 @@
+   else {  /* thread has no error handler */
+     global_State *g = G(L);
+     L->status = cast_byte(errcode);  /* mark it as dead */
+-    if (g->mainthread->errorJmp) {  /* main thread has a handler? */
+-      setobjs2s(L, g->mainthread->top++, L->top - 1);  /* copy error obj. */
+-      luaD_throw(g->mainthread, errcode);  /* re-throw in main thread */
++    if (L->principal->errorJmp) {  /* main thread has a handler? */
++      setobjs2s(L, L->principal->top++, L->top - 1);  /* copy error obj. */
++      luaD_throw(L->principal, errcode);  /* re-throw in main thread */
+     }
+     else {  /* no handler at all; abort */
+       if (g->panic) {  /* panic function? */
+@@ -696,7 +696,7 @@
+   lua_lock(L);
+   api_checknelems(L, nresults);
+   if (L->nny > 0) {
+-    if (L != G(L)->mainthread)
++    if (L != L->principal)
+       luaG_runerror(L, "attempt to yield across a C-call boundary");
+     else
+       luaG_runerror(L, "attempt to yield from outside a coroutine");
+--- a/lgc.c
++++ b/lgc.c
+@@ -531,6 +531,9 @@
+   StkId o = th->stack;
+   if (o == NULL)
+     return 1;  /* stack not completely built yet */
++  markvalue(g, &th->l_registry);
++  markobject(g, th->principal);
++  if (th->principal == th) { int i; for (i = 0; i < LUA_NUMTAGS; i++) markobjectN(g, th->mts[i]); }
+   lua_assert(g->gcstate == GCSinsideatomic ||
+              th->openupval == NULL || isintwups(th));
+   for (; o < th->top; o++)  /* mark live elements in the stack */
+@@ -808,7 +811,12 @@
+   global_State *g = G(L);
+   const TValue *tm;
+   TValue v;
++  lua_State *atual = L;
+   setgcovalue(L, &v, udata2finalize(g));
++  if (ttisfulluserdata(&v) && uvalue(&v)->dono != L->principal->id) {  /* FANTASIAN: objeto de outro estado */
++    L = luaE_aberto(uvalue(&v)->dono);
++    if (L == NULL) return;  /* estado ja fechado: o C# ja descartou os objetos dele */
++  }
+   tm = luaT_gettmbyobj(L, &v, TM_GC);
+   if (tm != NULL && ttisfunction(tm)) {  /* is there a finalizer? */
+     int status;
+@@ -824,7 +832,8 @@
+     L->ci->callstatus &= ~CIST_FIN;  /* not running a finalizer anymore */
+     L->allowhook = oldah;  /* restore hooks */
+     g->gcrunning = running;  /* restore state */
+-    if (status != LUA_OK && propagateerrors) {  /* error while running __gc? */
++    if (status != LUA_OK && L != atual) L->top--;  /* o erro nao atravessa estados */
++    else if (status != LUA_OK && propagateerrors) {  /* error while running __gc? */
+       if (status == LUA_ERRRUN) {  /* is there an error object? */
+         const char *msg = (ttisstring(L->top - 1))
+                             ? svalue(L->top - 1)
+--- a/lobject.h
++++ b/lobject.h
+@@ -110,9 +110,12 @@
+ #define TValuefields	Value value_; int tt_
+ 
+ 
++/* FANTASIAN: 12 bytes em vez de 16 no ARM (o Cortex-A9 le double em endereco multiplo de 4) */
++#pragma pack(push, 4)
+ typedef struct lua_TValue {
+   TValuefields;
+ } TValue;
++#pragma pack(pop)
+ 
+ 
+ 
+@@ -348,6 +351,7 @@
+   lu_byte ttuv_;  /* user value's tag */
+   struct Table *metatable;
+   size_t len;  /* number of bytes */
++  unsigned int dono;  /* FANTASIAN: id do estado que criou; o finalizador roda nele */
+   union Value user_;  /* user value */
+ } Udata;
+ 
+@@ -472,6 +476,7 @@
+ ** Tables
+ */
+ 
++#pragma pack(push, 4)
+ typedef union TKey {
+   struct {
+     TValuefields;
+@@ -492,6 +497,7 @@
+   TValue i_val;
+   TKey i_key;
+ } Node;
++#pragma pack(pop)
+ 
+ 
+ typedef struct Table {
+--- a/lstate.c
++++ b/lstate.c
+@@ -186,6 +186,7 @@
+   /* create registry */
+   Table *registry = luaH_new(L);
+   sethvalue(L, &g->l_registry, registry);
++  sethvalue(L, &L->l_registry, registry);
+   luaH_resize(L, registry, LUA_RIDX_LAST, 0);
+   /* registry[LUA_RIDX_MAINTHREAD] = L */
+   setthvalue(L, &temp, L);  /* temp = L */
+@@ -236,6 +237,11 @@
+   L->nny = 1;
+   L->status = LUA_OK;
+   L->errfunc = 0;
++  setnilvalue(&L->l_registry);
++  L->principal = L;
++  L->prox_aberto = NULL;
++  L->id = 0;
++  { int i; for (i = 0; i < LUA_NUMTAGS; i++) L->mts[i] = NULL; }
+ }
+ 
+ 
+@@ -268,6 +274,8 @@
+   setthvalue(L, L->top, L1);
+   api_incr_top(L);
+   preinit_thread(L1, g);
++  L1->principal = L->principal;
++  L1->l_registry = L->l_registry;
+   L1->hookmask = L->hookmask;
+   L1->basehookcount = L->basehookcount;
+   L1->hook = L->hook;
+--- a/lstate.h
++++ b/lstate.h
+@@ -199,6 +199,12 @@
+   unsigned short nCcalls;  /* number of nested C calls */
+   l_signalT hookmask;
+   lu_byte allowhook;
++  /* FANTASIAN: varios estados na mesma VM (ver fantasian_slua.c). Registro e metatables basicas sao de cada estado. */
++  TValue l_registry;
++  struct lua_State *principal;  /* thread principal do estado */
++  struct lua_State *prox_aberto;
++  unsigned int id;              /* so na principal; 0 = raiz ou fechado */
++  struct Table *mts[LUA_NUMTAGS];  /* so na principal */
+ };
+ 
+ 
+@@ -242,6 +248,7 @@
+ /* actual number of total bytes allocated */
+ #define gettotalbytes(g)	cast(lu_mem, (g)->totalbytes + (g)->GCdebt)
+ 
++LUAI_FUNC lua_State *luaE_aberto (unsigned int id);  /* FANTASIAN */
+ LUAI_FUNC void luaE_setdebt (global_State *g, l_mem debt);
+ LUAI_FUNC void luaE_freethread (lua_State *L, lua_State *L1);
+ LUAI_FUNC CallInfo *luaE_extendCI (lua_State *L);
+--- a/lstring.c
++++ b/lstring.c
+@@ -242,6 +242,7 @@
+   u = gco2u(o);
+   u->len = s;
+   u->metatable = NULL;
++  u->dono = L->principal->id;
+   setuservalue(L, u, luaO_nilobject);
+   return u;
+ }
+--- a/ltm.c
++++ b/ltm.c
+@@ -77,7 +77,7 @@
+       mt = uvalue(o)->metatable;
+       break;
+     default:
+-      mt = G(L)->mt[ttnov(o)];
++      mt = L->principal->mts[ttnov(o)];
+   }
+   return (mt ? luaH_getshortstr(mt, G(L)->tmname[event]) : luaO_nilobject);
+ }

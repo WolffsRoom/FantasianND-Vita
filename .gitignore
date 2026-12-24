@@ -1,0 +1,22 @@
+# Game data, Unity and SDK files must never be committed
+*.pak
+*.idx
+*.assets
+*.bundle
+*.resS
+*.gxp
+*.dll
+*.exe
+*.self
+*.suprx
+*.skprx
+*.vpk
+*.psp2dmp
+*.mp4
+*.o
+*.a
+*.pkl
+sombras.bin
+log*.txt
+__pycache__/
+/build/

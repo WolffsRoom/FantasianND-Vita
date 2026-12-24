@@ -1,0 +1,16 @@
+extern int fantasianClockSetArm________(int);
+#define ClockSetArm fantasianClockSetArm________
+extern int fantasianClockSetBus________(int);
+#define ClockSetBus fantasianClockSetBus________
+extern int fantasianClockSetGpu________(int);
+#define ClockSetGpu fantasianClockSetGpu________
+extern int fantasianClockSetXbar_______(int);
+#define ClockSetXbar fantasianClockSetXbar_______
+extern int fantasianClockGetArm________(void);
+#define ClockGetArm fantasianClockGetArm________
+extern int fantasianClockGetBus________(void);
+#define ClockGetBus fantasianClockGetBus________
+extern int fantasianClockGetGpu________(void);
+#define ClockGetGpu fantasianClockGetGpu________
+extern int fantasianClockGetXbar_______(void);
+#define ClockGetXbar fantasianClockGetXbar_______

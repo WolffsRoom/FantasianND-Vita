@@ -1,0 +1,1 @@
+    { half Y = dot(c, half3(0.299, 0.587, 0.114)); half2 k = (half2)float2(_ColorGradingHSV.z, 1.0 - _ColorGradingHSV.z) * (half)(_ColorGradingHSV.w * _ColorGradingGainContrast.w); c = saturate(c * k.x + (Y * k.y + (half)(0.217637643 - 0.217637643 * _ColorGradingGainContrast.w))); }
