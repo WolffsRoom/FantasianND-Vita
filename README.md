@@ -9,6 +9,7 @@
 <p align="center"><em>An unofficial Unity backport by <strong>Wolff's Room</strong></em></p>
 
 <p align="center">
+  <a href="https://wolffsroom.store/FantasianND-Vita/">Website &amp; Web Patcher</a> ·
   <a href="https://wolffsroom.github.io/WolffsRoomSite/">Wolff's Room</a> ·
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases">Releases</a> ·
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/issues">Report a bug</a> ·
@@ -16,9 +17,10 @@
 </p>
 
 <div align="center">
+  <a href="https://wolffsroom.store/FantasianND-Vita/"><img src="https://img.shields.io/badge/WEBSITE%20%26%20PATCHER-LIVE-00a86b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website and Web Patcher"></a>
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases"><img src="https://img.shields.io/github/v/release/WolffsRoom/FantasianND-Vita?include_prereleases&style=for-the-badge&color=brightgreen&logo=github" alt="Latest release"></a>
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases"><img src="https://img.shields.io/github/downloads/WolffsRoom/FantasianND-Vita/total?style=for-the-badge&color=blue&logo=github" alt="Downloads"></a>
-  <img src="https://img.shields.io/badge/STATE-BETA%20IN%20DEVELOPMENT-ffc107?style=for-the-badge" alt="Beta in development">
+  <img src="https://img.shields.io/badge/VPK-COMING%20SOON-ffc107?style=for-the-badge" alt="VPK coming soon">
   <br>
   <img src="https://img.shields.io/badge/SOURCE-PC%2FSTEAM-004aa5?style=for-the-badge&logo=steam&logoColor=white" alt="Source: PC Steam">
   <img src="https://img.shields.io/badge/PLATFORM-PS%20VITA-003791?style=for-the-badge&logo=playstation&logoColor=white" alt="Platform: PS Vita">
@@ -35,7 +37,7 @@
 
 ## Contents
 
-[Teaser](#announcement-teaser) · [About](#about-the-project) · [Screenshots](#screenshots) · [Controls](#controls) · [Languages](#languages) · [Vita adaptations](#vita-adaptations) · [Installation](#installation) · [Reporting a bug](#reporting-a-bug) · [Tools and workflow](#tools-and-development-workflow) · [Building](docs/BUILDING.md) · [Credits](#credits) · [AI notice](#ai-notice) · [Disclaimer](#disclaimer)
+[Teaser](#announcement-teaser) · [About](#about-the-project) · [Screenshots](#screenshots) · [Controls](#controls) · [Languages](#languages) · [Vita adaptations](#vita-adaptations) · [Website & Patcher](#website-and-patcher) · [Installation](#installation) · [Reporting a bug](#reporting-a-bug) · [Tools and workflow](#tools-and-development-workflow) · [Building](docs/BUILDING.md) · [Credits](#credits) · [AI notice](#ai-notice) · [Disclaimer](#disclaimer)
 
 ## About the project
 
@@ -115,14 +117,30 @@ The original game includes English and Japanese. The port adds the text of fan t
 | Scripts | The original Lua event scripts run on a native library built for the Vita. |
 | Storage | A small VPK for quick installation, with the game data kept in `ux0:data/FANTASIAN/`. |
 
+## Website and patcher
+
+The official project website and browser-based Data Builder are live:
+
+<p align="center">
+  <a href="https://wolffsroom.store/FantasianND-Vita/"><img src="https://img.shields.io/badge/Open%20Website%20%26%20Data%20Builder-wolffsroom.store%2FFantasianND--Vita-003791?style=for-the-badge" alt="Open FANTASIAN Neo Dimension Vita Website and Data Builder"></a>
+</p>
+
+> [!NOTE]
+> The **VPK has not been published yet**, but the **website and web patcher are ready**. You can already convert your Steam copy and prepare the `ux0:data/FANTASIAN/` data folder ahead of the first VPK release.
+
+What is available on the site:
+
+- **[Data Builder (Web Patcher)](https://wolffsroom.store/FantasianND-Vita/#builder):** Converts your Steam installation of *FANTASIAN Neo Dimension* into the PS Vita `ux0:data/FANTASIAN/` data folder (dioramas, textures, shaders, OGG/HEVAG audio, H.264 videos, and optional fan translation packs). Everything runs locally on your machine — no game files are uploaded.
+- **[Save Transfer](https://wolffsroom.store/FantasianND-Vita/#saves):** Converts save files from PC, Mac, or Nintendo Switch for use on PS Vita.
+
 ## Installation
 
-There is no public build yet. Watch the [Releases](https://github.com/WolffsRoom/FantasianND-Vita/releases) page for news.
+The VPK has not been published yet — watch the [Releases](https://github.com/WolffsRoom/FantasianND-Vita/releases) page for the first public build.
 
 The port has two parts:
 
-1. The VPK, installed with VitaShell.
-2. The data folder, copied to `ux0:data/FANTASIAN/`.
+1. **The VPK** *(coming soon)*, installed with VitaShell.
+2. **The data folder** *(ready to build now)*, generated from your own Steam copy via the [Web Patcher](https://wolffsroom.store/FantasianND-Vita/#builder) and copied to `ux0:data/FANTASIAN/`.
 
 Updates usually replace only the VPK. Each release will say when the data also needs to be updated.
 
