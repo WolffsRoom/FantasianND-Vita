@@ -253,46 +253,49 @@
     };
   }
 
-  // Varredura assíncrona em tempo real via FileSystemDirectoryHandle (sem travar a tela!)
-  async function analisaHandle(rootHandle, st) {
-    mostraCaminho(`${rootHandle.name}\\...`);
+  // Varredura gradual para drag & drop via webkitGetAsEntry (funciona inclusive em C:\Program Files (x86)!)
+  async function analisaEntries(entries, st) {
     let ultimoPaint = performance.now();
 
-    async function anda(dir, pref) {
-      // Ordena subpastas para validar primeiro raiz (.exe), depois bundles, wav e mp4
-      const pastas = [];
-      for await (const [nome, h] of dir.entries()) {
-        if (h.kind === 'file') {
-          const f = await h.getFile();
-          registraArquivo(st, `${pref}${nome}`, f);
-          const now = performance.now();
-          if (now - ultimoPaint > 55) {
-            ultimoPaint = now;
-            pintaProgresso(st);
-            await frame();
-          }
-        } else if (!/backupthisfolder/i.test(nome)) {
-          pastas.push([nome, h]);
-        }
-      }
-      pastas.sort((a, b) => a[0].localeCompare(b[0]));
-      for (const [nome, h] of pastas) {
-        if (nome.toLowerCase() === 'packa') {
-          mostraCaminho(`${pref}${nome}`.replace(/\//g, '\\'));
+    async function anda(entry, pref) {
+      if (entry.isFile) {
+        const f = await new Promise((ok, no) => entry.file(ok, no));
+        registraArquivo(st, `${pref}${entry.name}`, f);
+        const now = performance.now();
+        if (now - ultimoPaint > 55) {
+          ultimoPaint = now;
+          pintaProgresso(st);
           await frame();
         }
-        await anda(h, `${pref}${nome}/`);
-        pintaProgresso(st);
+        return;
+      }
+      if (/backupthisfolder/i.test(entry.name)) return;
+      if (entry.name.toLowerCase() === 'packa') {
+        mostraCaminho(`${pref}${entry.name}`.replace(/\//g, '\\'));
         await frame();
       }
+      const reader = entry.createReader();
+      const filhos = [];
+      for (;;) {
+        const lote = await new Promise((ok, no) => reader.readEntries(ok, no));
+        if (!lote.length) break;
+        filhos.push(...lote);
+      }
+      // Arquivos primeiro (.exe), depois subpastas em ordem
+      filhos.sort((a, b) => (a.isDirectory - b.isDirectory) || a.name.localeCompare(b.name));
+      for (const filho of filhos) {
+        await anda(filho, `${pref}${entry.name}/`);
+      }
+      pintaProgresso(st);
+      await frame();
     }
 
-    await anda(rootHandle, `${rootHandle.name}/`);
+    for (const e of entries) await anda(e, '');
     pintaProgresso(st);
     return finalizaEstado(st);
   }
 
-  // Varredura gradual para drag & drop / fallback FileList
+  // Varredura gradual para <input webkitdirectory> (permite selecionar direto em C:\Program Files (x86)\Steam!)
   async function analisaLista(lista, st, nomeBase) {
     if (nomeBase) mostraCaminho(nomeBase);
     const LOTE = 450;
@@ -338,18 +341,10 @@
     }
   }
 
-  $('btnSelectSteam').addEventListener('click', async () => {
+  // Usa <input webkitdirectory> para leitura: o Chrome/Edge bloqueia showDirectoryPicker() em C:\Program Files (x86)\Steam!
+  $('btnSelectSteam').addEventListener('click', () => {
     playConfirm();
     if (location.protocol === 'file:') { showToast(t('err_file_proto')); return; }
-    if (window.showDirectoryPicker) {
-      try {
-        const h = await window.showDirectoryPicker({ id: 'fnd-steam', mode: 'read' });
-        await iniciaVerificacao((_m, st) => analisaHandle(h, st), h.name);
-        return;
-      } catch (e) {
-        if (e?.name === 'AbortError') return;
-      }
-    }
     escolha.value = '';
     escolha.click();
   });
@@ -365,18 +360,8 @@
   window.addEventListener('dragover', (e) => e.preventDefault()); window.addEventListener('drop', (e) => e.preventDefault());
   ['dragenter', 'dragover'].forEach((n) => alvo.addEventListener(n, () => alvo.classList.add('is-drop'))); ['dragleave', 'drop'].forEach((n) => alvo.addEventListener(n, () => alvo.classList.remove('is-drop')));
   alvo.addEventListener('drop', (e) => {
-    const items = [...e.dataTransfer.items];
-    // Usa FileSystemDirectoryHandle quando disponível no drag & drop (muito mais rápido e gradual!)
-    if (items.length && items[0].getAsFileSystemHandle) {
-      items[0].getAsFileSystemHandle().then((h) => {
-        if (h && h.kind === 'directory') {
-          iniciaVerificacao((_m, st) => analisaHandle(h, st), h.name);
-        }
-      }).catch(() => {});
-      return;
-    }
-    const it = items.map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
-    if (it.length) iniciaVerificacao(async (m, st) => analisaLista(await m.doArrasto(it), st, it[0].name || ''), it[0].name || '');
+    const it = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
+    if (it.length) iniciaVerificacao((_m, st) => analisaEntries(it, st), it[0].name || '');
   });
 
   // ---- baixar apenas os arquivos de tradução (idiomas/) ----
