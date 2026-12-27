@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FANTASIAN Neo Dimension · PS Vita Edition · Data Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background Music (Main Theme — FANTASIAN Neo Dimension) -->
+  <audio id="bgmAudio" loop preload="auto">
+    <source src="assets/bgm.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =========================================================
+       HERO: REAL WEBGL 3D DIORAMA WITH CAMERA TRANSITIONS
+       ========================================================= -->
+  <section class="hero" id="hero">
+    <div class="diorama-viewport" id="dioramaViewport" aria-hidden="true">
+      <canvas class="diorama-3d-canvas" id="diorama3dCanvas"></canvas>
+      <canvas class="diorama-particles" id="dioramaParticles"></canvas>
+      <div class="hero-edge-fade"></div>
+    </div>
+
+    <!-- Top Navigation with official Wolff's Room logo + Language & Audio controls -->
+    <header class="hero-nav">
+      <a href="https://wolffsroom.github.io/WolffsRoomSite/" target="_blank" rel="noopener noreferrer" class="hero-brand" title="Wolff's Room">
+        <img src="assets/wolffsroom-paw.png" alt="" class="wolff-paw" />
+        <img src="assets/wolffsroom-logo.png" alt="Wolff's Room" class="wolff-logo" />
+      </a>
+
+      <div class="hero-nav-right">
+        <nav class="hero-links" aria-label="Navigation">
+          <a href="#about" data-i18n="nav_about">ABOUT</a>
+          <a href="#builder" data-i18n="nav_builder">DATA BUILDER</a>
+          <a href="#screenshots" data-i18n="nav_screenshots">SCREENSHOTS</a>
+          <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases" target="_blank" rel="noopener noreferrer" data-i18n="nav_releases">RELEASES</a>
+          <a href="https://github.com/WolffsRoom/FantasianND-Vita" target="_blank" rel="noopener noreferrer">GITHUB</a>
+        </nav>
+
+        <div class="lang-dropdown" id="langDropdown">
+          <button type="button" class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false" title="Interface Language">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <span id="langTriggerCode">EN</span>
+            <svg class="lang-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+
+          <ul class="lang-menu" id="langMenu" role="listbox" aria-label="Interface Language">
+            <li role="option" aria-selected="true" class="lang-option is-active" data-lang="en"><span class="lo-code">EN</span><span class="lo-name">English</span></li>
+            <li role="option" aria-selected="false" class="lang-option" data-lang="ja"><span class="lo-code">JA</span><span class="lo-name">日本語</span></li>
+            <li role="option" aria-selected="false" class="lang-option" data-lang="pt-BR"><span class="lo-code">PT-BR</span><span class="lo-name">Português</span></li>
+            <li role="option" aria-selected="false" class="lang-option" data-lang="es"><span class="lo-code">ES</span><span class="lo-name">Español</span></li>
+            <li role="option" aria-selected="false" class="lang-option" data-lang="de"><span class="lo-code">DE</span><span class="lo-name">Deutsch</span></li>
+            <li role="option" aria-selected="false" class="lang-option" data-lang="it"><span class="lo-code">IT</span><span class="lo-name">Italiano</span></li>
+            <li role="option" aria-selected="false" class="lang-option" data-lang="ru"><span class="lo-code">RU</span><span class="lo-name">Русский</span></li>
+          </ul>
+        </div>
+
+        <button type="button" class="audio-toggle" id="audioToggle" aria-pressed="false" title="Toggle Music and UI Sounds">
+          <svg class="icon-sound-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+          <svg class="icon-sound-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="audioToggleLabel">SOUND OFF</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Center stage -->
+    <div class="hero-center">
+      <img src="assets/LogoFantasian_Branca.png" alt="FANTASIAN Neo Dimension PSVita Edition" class="hero-logo" />
+      <img src="assets/BetaTag.png" alt="BETA" class="hero-beta-tag" />
+
+      <div class="faded-strip hero-strip" data-i18n="hero_strip">
+        Build PlayStation Vita game data files locally from your original Steam copy.
+      </div>
+
+      <div class="hero-actions">
+        <a href="#builder" class="game-pill-btn is-focused">
+          <span class="pill-cap">
+            <img src="assets/Glyphs/Cross.png" alt="" />
+          </span>
+          <span class="pill-label" data-i18n="hero_cta">OPEN DATA BUILDER</span>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=ujvrI9PevsQ" target="_blank" rel="noopener noreferrer" class="hero-text-link" data-i18n="hero_teaser">
+          Watch Announcement Teaser ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-footer-bar">
+      <div class="diorama-switcher" role="group" aria-label="3D Diorama Camera">
+        <div class="diorama-dots">
+          <button type="button" class="d-dot is-active" data-diorama-idx="0" title="Camera 1"></button>
+          <button type="button" class="d-dot" data-diorama-idx="1" title="Camera 2"></button>
+          <button type="button" class="d-dot" data-diorama-idx="2" title="Camera 3"></button>
+          <button type="button" class="d-dot" data-diorama-idx="3" title="Camera 4"></button>
+        </div>
+      </div>
+      <a href="#builder" class="scroll-hint" data-i18n="scroll_hint">Scroll to menu ↓</a>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       ABOUT THE PORT + CURRENT RELEASE
+       ========================================================= -->
+  <section class="about-section" id="about">
+    <div class="game-header-wrap">
+      <svg class="game-header-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fantasianWave" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#221d3b" />
+            <stop offset="28%" stop-color="#3a3356" />
+            <stop offset="68%" stop-color="#8b7d80" />
+            <stop offset="100%" stop-color="#d7c2a4" />
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L1440,0 L1440,76 C1120,76 820,76 460,78 C240,80 120,104 0,118 Z" fill="url(#fantasianWave)" />
+      </svg>
+
+      <div class="game-header-inner">
+        <div class="header-title-group">
+          <span class="header-watermark" data-i18n="about_title" aria-hidden="true">ABOUT THE PORT</span>
+          <h2 class="header-title" data-i18n="about_title">ABOUT THE PORT</h2>
+        </div>
+        <span class="header-res-label">WOLFF'S ROOM · PS VITA</span>
+      </div>
+    </div>
+
+    <div class="about-workspace">
+      <!-- Left: Project overview & technical specs -->
+      <div class="about-details">
+        <div class="faded-strip stage-hint" data-i18n="about_strip">
+          A native PlayStation Vita backport of Mistwalker's handcrafted diorama RPG.
+        </div>
+
+        <p class="about-lead" data-i18n="about_p1">
+          <strong>FANTASIAN Neo Dimension for PS Vita</strong> brings the PC (Steam) version to the handheld as a native application, meaning it is neither streaming nor emulation. The game was ported back from <strong>Unity 2022.3</strong> to <strong>Unity 2018.2.19f1</strong> and compiled with <strong>IL2CPP for PSP2</strong>.
+        </p>
+        <p class="about-body" data-i18n="about_p2">
+          The goal is a faithful conversion: the same story, battles, Nobuo Uematsu soundtrack, voices and menus, with dioramas, shaders, memory management and touch/rear-touchpad controls adapted for the PlayStation Vita.
+        </p>
+
+        <div class="status-list about-specs">
+          <div class="status-card">
+            <div class="status-top tone-teal">
+              <strong data-i18n="spec_engine_t">Engine and Build</strong>
+              <span class="status-state">NATIVE</span>
+            </div>
+            <div class="status-bottom">
+              <span>Unity 2018.2.19f1 · IL2CPP (PSP2)</span>
+            </div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-top tone-slate">
+              <strong data-i18n="spec_render_t">Rendering</strong>
+              <span class="status-state">960×544</span>
+            </div>
+            <div class="status-bottom">
+              <span data-i18n="spec_render_v">Rewritten GXM shaders and SGX543 textures</span>
+            </div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-top tone-slate">
+              <strong data-i18n="spec_media_t">Audio and Video</strong>
+              <span class="status-state">STREAM</span>
+            </div>
+            <div class="status-bottom">
+              <span data-i18n="spec_media_v">OGG Vorbis / HEVAG audio · 25 H.264 movies</span>
+            </div>
+          </div>
+
+          <div class="status-card">
+            <div class="status-top tone-plum">
+              <strong data-i18n="spec_lang_t">Languages</strong>
+              <span class="status-state">7 TOTAL</span>
+            </div>
+            <div class="status-bottom">
+              <span data-i18n="spec_lang_v">Original EN and JA + 5 fan translations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vertical-dots" aria-hidden="true"></div>
+
+      <!-- Right: Current Release Info -->
+      <aside class="release-box" aria-label="Current Release">
+        <div class="release-head">
+          <span class="release-kicker" data-i18n="rel_kicker">CURRENT RELEASE</span>
+          <span class="release-status" data-i18n="rel_status">BETA</span>
+        </div>
+
+        <div class="equip-card is-focused release-banner">
+          <div class="equip-cap"><span>0.23</span></div>
+          <div class="equip-body">
+            <div class="equip-top tone-teal">
+              <strong>v0.23-beta</strong>
+              <span class="equip-tag">BUILD 2512-5</span>
+            </div>
+            <div class="equip-bottom">
+              <span class="mono-path">FANTASIAN-Vita-v0.23-beta.vpk</span>
+              <span class="stat-code">~32 MB</span>
+            </div>
+          </div>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </div>
+
+        <ul class="release-notes">
+          <li data-i18n="rel_n1">Fixed out-of-memory crash when opening menus in town.</li>
+          <li data-i18n="rel_n2">Background NPC loading in towns and smoother menu/UI rendering.</li>
+          <li data-i18n="rel_n3">Data files (~6 GB) stay in <code>ux0:data/FANTASIAN/</code>; saves are preserved.</li>
+        </ul>
+
+        <hr class="dotted-hr camp-divider" />
+
+        <div class="release-actions">
+          <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases" target="_blank" rel="noopener noreferrer" class="mini-pill-btn is-primary" data-i18n="rel_btn_gh">
+            Releases ↗
+          </a>
+          <a href="#builder" class="mini-pill-btn" data-i18n="rel_btn_build">
+            Instructions ↓
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN UI: AUTHENTIC FANTASIAN CAMP / EQUIPMENT MENU
+       ========================================================= -->
+  <main class="paper-shell" id="builder">
+    <!-- Curved top ribbon -->
+    <div class="game-header-wrap">
+      <svg class="game-header-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L1440,0 L1440,76 C1120,76 820,76 460,78 C240,80 120,104 0,118 Z" fill="url(#fantasianWave)" />
+      </svg>
+
+      <div class="game-header-inner">
+        <div class="header-title-group">
+          <span class="header-watermark" id="headerWatermark" aria-hidden="true">INSTALL</span>
+          <h1 class="header-title" id="headerTitle">INSTALL</h1>
+        </div>
+
+        <div class="header-right-meta">
+          <button type="button" class="shoulder-btn" id="btnPrevTab" title="Previous step">
+            <img src="assets/Glyphs/L1.png" alt="L1" />
+          </button>
+          <div class="step-diamonds" id="stepDiamonds" aria-label="Steps">
+            <button type="button" class="diamond-slot is-active" data-tab="install" title="01 · Install"><span>01</span></button>
+            <button type="button" class="diamond-slot" data-tab="steam" title="02 · Steam Files"><span>02</span></button>
+            <button type="button" class="diamond-slot" data-tab="options" title="03 · Languages"><span>03</span></button>
+            <button type="button" class="diamond-slot" data-tab="build" title="04 · Build Data"><span>04</span></button>
+            <button type="button" class="diamond-slot" data-tab="package" title="05 · Package"><span>05</span></button>
+          </div>
+          <button type="button" class="shoulder-btn" id="btnNextTab" title="Next step">
+            <img src="assets/Glyphs/R1.png" alt="R1" />
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-column workspace separated by vertical dotted line -->
+    <div class="menu-workspace">
+      <!-- LEFT COLUMN: ACTIVE STEP -->
+      <section class="menu-stage" aria-live="polite">
+        <div class="faded-strip stage-hint" id="stageHint">
+          Follow the steps below to build the PS Vita data files from your Steam copy.
+        </div>
+
+        <!-- STEP 01: INSTALL (Overview + Start Installation CTA) -->
+        <div class="offline-note" role="alert"><strong data-i18n="offline_title">Patcher not running</strong> <span data-i18n="offline">Open START-PATCHER.bat on this computer to use the converter.</span></div>
+
+        <div class="tab-panel is-active" data-panel="install">
+          <div class="install-list">
+            <div class="equip-card">
+              <div class="equip-cap"><span>01</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-teal">
+                  <strong data-i18n="inst_1_title">Select your Steam installation</strong>
+                  <span class="equip-tag">PC / STEAM</span>
+                </div>
+                <div class="equip-bottom">
+                  <span data-i18n="inst_1_desc">Point the builder to your legal PC copy of FANTASIAN Neo Dimension. Everything runs locally in your browser.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-card">
+              <div class="equip-cap"><span>02</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-slate">
+                  <strong data-i18n="inst_2_title">Pick optional fan translations and build</strong>
+                  <span class="equip-tag">UX0:DATA</span>
+                </div>
+                <div class="equip-bottom">
+                  <span data-i18n="inst_2_desc">Dioramas (960×544), OGG Vorbis audio, H.264 movies and bundles are converted automatically into dadosN.pak + dados.idx.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="equip-card">
+              <div class="equip-cap"><span>03</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-plum">
+                  <strong data-i18n="inst_3_title">Copy to Vita and install the VPK</strong>
+                  <span class="equip-tag">VITASHELL</span>
+                </div>
+                <div class="equip-bottom">
+                  <span data-i18n="inst_3_desc">Transfer the generated folder to ux0:data/FANTASIAN/ via USB or FTP, install the lightweight .vpk, and launch from LiveArea.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer-actions start-cta-wrap">
+            <button type="button" class="game-pill-btn game-pill-paper is-focused" data-goto-tab="steam" id="btnStartInstall">
+              <span class="pill-cap pill-cap-teal">
+                <img src="assets/Glyphs/Cross.png" alt="" />
+              </span>
+              <span class="pill-label" data-i18n="btn_start_install">START INSTALLATION</span>
+              <span class="corner tl"></span><span class="corner tr"></span>
+              <span class="corner bl"></span><span class="corner br"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 02: STEAM FILES -->
+        <div class="tab-panel" data-panel="steam">
+          <div class="equip-card is-focused" id="steamDropCard">
+            <div class="equip-cap">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="equip-body">
+              <div class="equip-top tone-teal">
+                <strong>FANTASIAN Neo Dimension (Steam)</strong>
+                <span class="equip-tag" id="steamBadge" data-i18n="steam_waiting">WAITING FOR FOLDER</span>
+              </div>
+              <div class="equip-bottom steam-path-row">
+                <div class="steam-path-info">
+                  <span class="steam-path-label" data-i18n="steam_path_hint">Expected folder: C:\Program Files (x86)\Steam\steamapps\common\FANTASIAN Neo Dimension</span>
+                  <input type="text" class="path-input" id="steamPath" spellcheck="false" autocomplete="off" aria-label="Steam" />
+                </div>
+                <button type="button" class="mini-pill-btn" id="btnSelectSteam" data-i18n="btn_select_steam">
+                  Select folder
+                </button>
+              </div>
+            </div>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </div>
+
+          <div class="status-list" id="steamChecklist">
+            <div class="status-card" data-file="exe">
+              <div class="status-top tone-slate">
+                <strong>FANTASIAN.exe</strong>
+                <span class="status-state" data-i18n="state_pending">Pending</span>
+              </div>
+              <div class="status-bottom">
+                <span data-i18n="chk_exe">PC Executable · Unity 2022.3.30f1</span>
+                <span class="stat-code">SOURCE</span>
+              </div>
+            </div>
+
+            <div class="status-card" data-file="bundles">
+              <div class="status-top tone-slate">
+                <strong>StreamingAssets / Bundles</strong>
+                <span class="status-state" data-i18n="state_pending">Pending</span>
+              </div>
+              <div class="status-bottom">
+                <span data-i18n="chk_bundles">Dioramas, stages, battles and fonts</span>
+                <span class="stat-code">ASSETS</span>
+              </div>
+            </div>
+
+            <div class="status-card" data-file="audio">
+              <div class="status-top tone-slate">
+                <strong data-i18n="chk_audio_title">Music and Voices (FMOD)</strong>
+                <span class="status-state" data-i18n="state_pending">Pending</span>
+              </div>
+              <div class="status-bottom">
+                <span data-i18n="chk_audio">Nobuo Uematsu soundtrack · EN / JP voices</span>
+                <span class="stat-code">OGG</span>
+              </div>
+            </div>
+
+            <div class="status-card" data-file="movies">
+              <div class="status-top tone-slate">
+                <strong data-i18n="chk_movies_title">Cutscenes (25 videos)</strong>
+                <span class="status-state" data-i18n="state_pending">Pending</span>
+              </div>
+              <div class="status-bottom">
+                <span data-i18n="chk_movies">Converted to native H.264 in Movie/</span>
+                <span class="stat-code">H.264</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-footer-actions">
+            <button type="button" class="mini-pill-btn" data-goto-tab="install" data-i18n="btn_back">← Back</button>
+            <button type="button" class="mini-pill-btn is-primary" data-goto-tab="options" data-i18n="btn_next_langs">
+              Continue to Languages →
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 03: LANGUAGES (Fan translations only — Vita media conversions are automatic) -->
+        <div class="tab-panel" data-panel="options">
+          <div class="sub-label" data-i18n="langs_sub">Optional fan translations (Original English and Japanese are always included)</div>
+
+          <div class="lang-list">
+            <label class="equip-card compact is-focused">
+              <input type="checkbox" data-lang-file="pt" checked />
+              <div class="equip-cap"><span>PT</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-teal">
+                  <strong>Português (Brasil)</strong>
+                  <span class="equip-tag" data-i18n="tag_included">INCLUDED</span>
+                </div>
+                <div class="equip-bottom">
+                  <span>Traduções PKG</span>
+                  <span class="stat-code">pt-BR</span>
+                </div>
+              </div>
+              <span class="corner tl"></span><span class="corner tr"></span>
+              <span class="corner bl"></span><span class="corner br"></span>
+            </label>
+
+            <label class="equip-card compact">
+              <input type="checkbox" data-lang-file="es" />
+              <div class="equip-cap"><span>ES</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-plum">
+                  <strong>Español</strong>
+                  <span class="equip-tag" data-i18n="tag_optional">OPTIONAL</span>
+                </div>
+                <div class="equip-bottom">
+                  <span>GradienWords and SwitchCord</span>
+                  <span class="stat-code">es</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="equip-card compact">
+              <input type="checkbox" data-lang-file="de" />
+              <div class="equip-cap"><span>DE</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-plum">
+                  <strong>Deutsch</strong>
+                  <span class="equip-tag" data-i18n="tag_optional">OPTIONAL</span>
+                </div>
+                <div class="equip-bottom">
+                  <span>fragi166</span>
+                  <span class="stat-code">de</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="equip-card compact">
+              <input type="checkbox" data-lang-file="it" />
+              <div class="equip-cap"><span>IT</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-plum">
+                  <strong>Italiano</strong>
+                  <span class="equip-tag" data-i18n="tag_optional">OPTIONAL</span>
+                </div>
+                <div class="equip-bottom">
+                  <span>TurinaR · rev. Manlyo</span>
+                  <span class="stat-code">it</span>
+                </div>
+              </div>
+            </label>
+
+            <label class="equip-card compact">
+              <input type="checkbox" data-lang-file="ru" />
+              <div class="equip-cap"><span>RU</span></div>
+              <div class="equip-body">
+                <div class="equip-top tone-plum">
+                  <strong>Русский</strong>
+                  <span class="equip-tag" data-i18n="tag_optional">OPTIONAL</span>
+                </div>
+                <div class="equip-bottom">
+                  <span>Orionus, The User Zone</span>
+                  <span class="stat-code">ru</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <hr class="dotted-hr" />
+          <p class="menu-footnote" data-i18n="auto_media_note">
+            PS Vita adaptations (960×544 diorama compression for SGX543, OGG Vorbis streaming audio, and H.264 cutscenes) are always applied automatically.
+          </p>
+
+          <div class="stage-footer-actions">
+            <button type="button" class="mini-pill-btn" data-goto-tab="steam" data-i18n="btn_back">← Back</button>
+            <button type="button" class="mini-pill-btn is-primary" data-goto-tab="build" data-i18n="btn_next_build">Continue to Build Data →</button>
+          </div>
+        </div>
+
+        <!-- STEP 04: BUILD DATA -->
+        <div class="tab-panel" data-panel="build">
+          <div class="equip-card is-focused">
+            <div class="equip-cap">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div class="equip-body">
+              <div class="equip-top tone-teal">
+                <strong id="buildStatusHeading" data-i18n="build_ready">Ready to build PS Vita data</strong>
+                <span class="equip-tag" id="buildPctLabel">0%</span>
+              </div>
+              <div class="equip-bottom build-bars-wrap">
+                <div class="vita-meter">
+                  <span class="meter-pill" data-i18n="meter_total">TOTAL</span>
+                  <div class="meter-track"><div class="meter-fill fill-hp" id="meterTotal" style="width: 0%;"></div></div>
+                </div>
+                <div class="vita-meter">
+                  <span class="meter-pill" data-i18n="meter_stage">STAGE</span>
+                  <div class="meter-track"><div class="meter-fill fill-mp" id="meterStage" style="width: 0%;"></div></div>
+                </div>
+              </div>
+            </div>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </div>
+
+          <p class="build-file" id="buildFile"></p>
+
+          <div class="out-row">
+            <span class="out-label" data-i18n="out_label">Output folder</span>
+            <input type="text" class="path-input" id="outPath" spellcheck="false" autocomplete="off" />
+            <button type="button" class="mini-pill-btn" id="btnOutput" data-i18n="btn_change">Change</button>
+          </div>
+
+          <div class="paper-log-box">
+            <div class="paper-log-head">
+              <span data-i18n="log_title">Conversion log</span>
+              <button type="button" class="mini-pill-btn is-primary" id="btnRunBuildSim" data-i18n="btn_run_sim">▶ Start conversion</button>
+            </div>
+            <pre class="paper-log" id="buildLog"></pre>
+          </div>
+
+          <div class="stage-footer-actions">
+            <button type="button" class="mini-pill-btn" data-goto-tab="options" data-i18n="btn_back">← Back</button>
+            <button type="button" class="mini-pill-btn" data-goto-tab="package" data-i18n="btn_view_pkg">View Package →</button>
+          </div>
+        </div>
+
+        <!-- STEP 05: PACKAGE READY -->
+        <div class="tab-panel" data-panel="package">
+          <div class="equip-card is-focused">
+            <div class="equip-cap"><span>✓</span></div>
+            <div class="equip-body">
+              <div class="equip-top tone-teal">
+                <strong id="pkgPath">ux0:data/FANTASIAN/</strong>
+                <span class="equip-tag" id="pkgTag" data-i18n="tag_ready">READY</span>
+              </div>
+              <div class="equip-bottom">
+                <span id="pkgSub" data-i18n="pkg_sub">Package ready for VitaShell (USB / FTP)</span>
+                <button type="button" class="mini-pill-btn is-primary" id="btnDemoDownload" data-i18n="btn_download_pkg">Open folder</button>
+              </div>
+            </div>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </div>
+
+          <div class="paper-tree">
+            <div><strong>ux0:data/FANTASIAN/</strong></div>
+            <div>├── <code>dados.idx</code> <span data-i18n="tree_idx">· Converted bundle index</span></div>
+            <div>├── <code>dados0.pak … dadosN.pak</code> <span data-i18n="tree_pak">· Dioramas, maps, battles and audio</span></div>
+            <div>├── <code>Movie/</code> <span data-i18n="tree_movie">· 25 native H.264 cutscenes</span></div>
+            <div>└── <code>idiomas/</code> <span data-i18n="tree_langs">· Selected fan translations</span></div>
+          </div>
+
+          <div class="stage-footer-actions">
+            <button type="button" class="mini-pill-btn" data-goto-tab="install" data-i18n="btn_restart">↺ Back to Start</button>
+            <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases" target="_blank" rel="noopener noreferrer" class="mini-pill-btn is-primary" data-i18n="btn_vpk">Download VPK on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- VERTICAL DOTTED DIVIDER -->
+      <div class="vertical-dots" aria-hidden="true"></div>
+
+      <!-- RIGHT COLUMN: CAMP MENU (01 INSTALL -> 05 PACKAGE) -->
+      <aside class="camp-menu-box" aria-label="Builder menu">
+        <div class="camp-menu-list" role="tablist">
+          <button type="button" class="camp-btn is-active" role="tab" aria-selected="true" data-tab="install">
+            <span class="camp-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </span>
+            <span class="camp-text" data-i18n="tab_install">INSTALL</span>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </button>
+
+          <button type="button" class="camp-btn" role="tab" aria-selected="false" data-tab="steam">
+            <span class="camp-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            </span>
+            <span class="camp-text" data-i18n="tab_steam">STEAM FILES</span>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </button>
+
+          <button type="button" class="camp-btn" role="tab" aria-selected="false" data-tab="options">
+            <span class="camp-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            </span>
+            <span class="camp-text" data-i18n="tab_options">LANGUAGES</span>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </button>
+
+          <button type="button" class="camp-btn" role="tab" aria-selected="false" data-tab="build">
+            <span class="camp-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            </span>
+            <span class="camp-text" data-i18n="tab_build">BUILD DATA</span>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </button>
+
+          <button type="button" class="camp-btn" role="tab" aria-selected="false" data-tab="package">
+            <span class="camp-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </span>
+            <span class="camp-text" data-i18n="tab_package">PACKAGE</span>
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+          </button>
+        </div>
+
+        <hr class="dotted-hr camp-divider" />
+
+        <div class="camp-meta">
+          <div>
+            <span class="camp-meta-label" data-i18n="meta_target">Target</span>
+            <strong class="camp-meta-val">PS Vita · 960×544</strong>
+          </div>
+          <img src="assets/livearea/icon0.png" alt="LiveArea Icon" class="camp-thumb" />
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Vita prompt bar -->
+    <div class="vita-prompt-wrap">
+      <div class="vita-prompt-pill">
+        <span><img src="assets/Glyphs/DPad.png" alt="D-Pad" /> <em data-i18n="glyph_nav">Navigate</em></span>
+        <span><img src="assets/Glyphs/Cross.png" alt="Cross" /> <em data-i18n="glyph_sel">Select</em></span>
+        <span><img src="assets/Glyphs/L1.png" alt="L1" /><img src="assets/Glyphs/R1.png" alt="R1" /> <em data-i18n="glyph_tab">Switch Step</em></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       SCREENSHOTS SECTION (MESMA ESTÉTICA DE MENU DO JOGO)
+       ========================================================= -->
+  <section class="screenshots-section" id="screenshots">
+    <div class="game-header-wrap screenshots-header">
+      <svg class="game-header-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,0 L1440,0 L1440,76 C1120,76 820,76 460,78 C240,80 120,104 0,118 Z" fill="url(#fantasianWave)" />
+      </svg>
+      <div class="game-header-inner">
+        <div class="header-title-group">
+          <span class="header-watermark" data-i18n="nav_screenshots" aria-hidden="true">SCREENSHOTS</span>
+          <h2 class="header-title" data-i18n="nav_screenshots">SCREENSHOTS</h2>
+        </div>
+        <span class="header-res-label">960 × 544 · PS VITA</span>
+      </div>
+    </div>
+
+    <div class="screenshots-inner">
+      <div class="vita-showcase-center">
+        <div class="vita-reveal-wrap">
+          <div class="vita-3d-stage" id="vita3dStage">
+            <canvas class="vita-3d-canvas" id="vita3dCanvas" aria-label="Interactive 3D PlayStation Vita"></canvas>
+            <div class="vita-ground-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="faded-strip showcase-strip" data-i18n="show_desc">
+          Development captures at 960 × 544. Native Unity 2018.2 (PSP2) port, with no streaming or emulation.
+        </div>
+      </div>
+
+      <div class="shot-grid">
+        <figure class="shot-frame" data-lightbox="assets/Prints/05-Thaumatech-Factory.png" data-caption="Thaumatech Factory">
+          <img src="assets/Prints/05-Thaumatech-Factory.png" alt="Thaumatech Factory" loading="lazy" />
+          <figcaption>Thaumatech Factory</figcaption>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </figure>
+
+        <figure class="shot-frame" data-lightbox="assets/Prints/02-Southern-Forest.png" data-caption="Southern Forest">
+          <img src="assets/Prints/02-Southern-Forest.png" alt="Southern Forest" loading="lazy" />
+          <figcaption>Southern Forest</figcaption>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </figure>
+
+        <figure class="shot-frame" data-lightbox="assets/Prints/03-Ancient-Hill.png" data-caption="Ancient Hill">
+          <img src="assets/Prints/03-Ancient-Hill.png" alt="Ancient Hill" loading="lazy" />
+          <figcaption>Ancient Hill</figcaption>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </figure>
+
+        <figure class="shot-frame" data-lightbox="assets/Prints/07-Battle-Aiming.png" data-caption="Battle Aiming">
+          <img src="assets/Prints/07-Battle-Aiming.png" alt="Battle Aiming" loading="lazy" />
+          <figcaption>Battle Aiming</figcaption>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </figure>
+
+        <figure class="shot-frame" data-lightbox="assets/Prints/08-Camp-Menu.png" data-caption="Camp Menu">
+          <img src="assets/Prints/08-Camp-Menu.png" alt="Camp Menu" loading="lazy" />
+          <figcaption>Camp Menu</figcaption>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </figure>
+
+        <figure class="shot-frame" data-lightbox="assets/Prints/10-Equipment.png" data-caption="Equipment">
+          <img src="assets/Prints/10-Equipment.png" alt="Equipment" loading="lazy" />
+          <figcaption>Equipment</figcaption>
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p data-i18n="footer_note">
+        <strong>FANTASIAN Neo Dimension for PS Vita</strong><br />
+        Unofficial fan port by <strong>Wolff's Room</strong>. Requires the original PC (Steam) version. FANTASIAN is property of Mistwalker and Square Enix.
+      </p>
+      <div class="footer-links">
+        <a href="https://wolffsroom.github.io/WolffsRoomSite/" target="_blank" rel="noopener noreferrer">Wolff's Room</a>
+        <a href="https://github.com/WolffsRoom/FantasianND-Vita" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://store.steampowered.com/app/2844850/" target="_blank" rel="noopener noreferrer">Steam</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+    <figure class="lightbox-fig">
+      <img src="" alt="" id="lightboxImg" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/diorama3d-data.js"></script>
+  <script src="diorama3d.js"></script>
+  <script src="assets/three.min.js"></script>
+  <script src="assets/vita-front-tex.js"></script>
+  <script src="assets/vita-screen-slides.js"></script>
+  <script src="vita3d.js"></script>
+  <script src="app.js"></script>
+  <script src="patcher.js"></script>
+</body>
+</html>
