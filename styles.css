@@ -446,6 +446,43 @@ code {
   transform: rotate(45deg) scale(1.2);
 }
 
+.visitor-stats {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding-left: 0.72rem;
+  margin-left: 0.1rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.82);
+  user-select: none;
+}
+
+.vs-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+}
+
+.vs-item strong {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #fff;
+}
+
+.vs-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hp-fill);
+  box-shadow: 0 0 6px rgba(89, 185, 116, 0.85);
+}
+
+.vs-sep {
+  opacity: 0.55;
+}
+
 .scroll-hint {
   color: inherit;
   text-decoration: none;

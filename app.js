@@ -43,6 +43,8 @@
       hero_cta: 'OPEN DATA BUILDER',
       hero_teaser: 'Watch Announcement Teaser ↗',
       scroll_hint: 'Scroll to menu ↓',
+      visitors_online: 'online',
+      visitors_total: 'total',
       tab_install: 'INSTALL',
       tab_steam: 'STEAM FILES',
       tab_options: 'LANGUAGES',
@@ -131,6 +133,8 @@
       hero_cta: 'データビルダーを開く',
       hero_teaser: 'ティザー映像を見る ↗',
       scroll_hint: 'メニューへスクロール ↓',
+      visitors_online: 'オンライン',
+      visitors_total: '累計',
       tab_install: 'インストール',
       tab_steam: 'STEAMファイル',
       tab_options: '言語設定',
@@ -219,6 +223,8 @@
       hero_cta: 'ABRIR GERADOR DE DADOS',
       hero_teaser: 'Assistir Teaser ↗',
       scroll_hint: 'Rolar para o menu ↓',
+      visitors_online: 'ativos',
+      visitors_total: 'totais',
       tab_install: 'INSTALAÇÃO',
       tab_steam: 'ARQUIVOS STEAM',
       tab_options: 'IDIOMAS',
@@ -307,6 +313,8 @@
       hero_cta: 'ABRIR GENERADOR DE DATOS',
       hero_teaser: 'Ver Teaser ↗',
       scroll_hint: 'Ir al menú ↓',
+      visitors_online: 'activos',
+      visitors_total: 'totales',
       tab_install: 'INSTALAR',
       tab_steam: 'ARCHIVOS STEAM',
       tab_options: 'IDIOMAS',
@@ -395,6 +403,8 @@
       hero_cta: 'DATA BUILDER ÖFFNEN',
       hero_teaser: 'Teaser ansehen ↗',
       scroll_hint: 'Zum Menü scrollen ↓',
+      visitors_online: 'aktiv',
+      visitors_total: 'gesamt',
       tab_install: 'INSTALLATION',
       tab_steam: 'STEAM-DATEIEN',
       tab_options: 'SPRACHEN',
@@ -483,6 +493,8 @@
       hero_cta: 'APRI DATA BUILDER',
       hero_teaser: 'Guarda il Teaser ↗',
       scroll_hint: 'Scorri al menu ↓',
+      visitors_online: 'attivi',
+      visitors_total: 'totali',
       tab_install: 'INSTALLA',
       tab_steam: 'FILE STEAM',
       tab_options: 'LINGUE',
@@ -571,6 +583,8 @@
       hero_cta: 'ОТКРЫТЬ СБОРЩИК',
       hero_teaser: 'Смотреть тизер ↗',
       scroll_hint: 'Перейти к меню ↓',
+      visitors_online: 'онлайн',
+      visitors_total: 'всего',
       tab_install: 'УСТАНОВКА',
       tab_steam: 'ФАЙЛЫ STEAM',
       tab_options: 'ЯЗЫКИ',
@@ -1168,7 +1182,64 @@
     targets.forEach((el) => observer.observe(el));
   }
 
+  // 10. Visitor stats (active in 5-min rolling window + total visits)
+  function initVisitorStats() {
+    const elOnline = document.getElementById('visitorsOnline');
+    const elTotal = document.getElementById('visitorsTotal');
+    if (!elOnline || !elTotal) return;
+
+    const NS = 'wolffsroom-fantasiannd-vita';
+    const BASE = 'https://abacus.jasoncameron.dev';
+    const fmt = (n) => Number(n).toLocaleString();
+
+    async function fetchCount(mode, key) {
+      const res = await fetch(`${BASE}/${mode}/${NS}/${key}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('counter');
+      const data = await res.json();
+      return typeof data.value === 'number' ? data.value : 0;
+    }
+
+    async function updateTotal() {
+      try {
+        let counted = false;
+        try { counted = sessionStorage.getItem('fnd_visit_counted') === '1'; } catch {}
+        const val = await fetchCount(counted ? 'get' : 'hit', 'visits');
+        if (!counted) {
+          try { sessionStorage.setItem('fnd_visit_counted', '1'); } catch {}
+        }
+        elTotal.textContent = fmt(Math.max(1, val));
+      } catch {
+        // mantem fallback silencioso
+      }
+    }
+
+    async function updateActive() {
+      if (document.visibilityState === 'hidden') return;
+      try {
+        const bucket = String(Math.floor(Date.now() / 300000));
+        let lastBucket = '';
+        try { lastBucket = sessionStorage.getItem('fnd_active_bucket') || ''; } catch {}
+        const mode = lastBucket === bucket ? 'get' : 'hit';
+        const val = await fetchCount(mode, `active-${bucket}`);
+        if (mode === 'hit') {
+          try { sessionStorage.setItem('fnd_active_bucket', bucket); } catch {}
+        }
+        elOnline.textContent = fmt(Math.max(1, val));
+      } catch {
+        elOnline.textContent = '1';
+      }
+    }
+
+    updateTotal();
+    updateActive();
+    setInterval(updateActive, 60000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') updateActive();
+    });
+  }
+
   setupScrollAssembly();
+  initVisitorStats();
 
   // Init default language (English)
   applyLanguage('en');
