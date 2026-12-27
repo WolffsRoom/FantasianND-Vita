@@ -589,93 +589,227 @@ code {
 }
 
 .about-workspace {
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0.5rem clamp(1.25rem, 3vw, 2.5rem) 0.5rem;
+  padding: 0.75rem clamp(1.25rem, 3vw, 2.5rem) 0.5rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 16px 360px;
-  gap: 1.5rem;
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr) 16px 340px;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-unity-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.05rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1.5px dotted rgba(87, 78, 71, 0.38);
+}
+
+.about-unity-logo {
+  height: 26px;
+  width: auto;
+  display: block;
+  opacity: 0.9;
+}
+
+.about-unity-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--teal-dark);
 }
 
 .about-lead {
-  margin: 0 0 0.75rem;
-  font-size: 0.96rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.98rem;
   color: var(--ink);
-  line-height: 1.65;
+  line-height: 1.68;
 }
 
 .about-body {
-  margin: 0 0 1.2rem;
+  margin: 0 0 1.4rem;
   font-size: 0.9rem;
   color: var(--ink-soft);
-  line-height: 1.6;
+  line-height: 1.62;
 }
 
-.about-specs {
-  margin-top: 0.6rem;
+.about-spec-grid {
+  margin: 0 0 1.3rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px dotted rgba(87, 78, 71, 0.35);
+}
+
+.about-spec-item {
+  margin: 0;
+  padding: 0.62rem 0.1rem;
+  border-bottom: 1.5px dotted rgba(87, 78, 71, 0.35);
+}
+
+.about-official-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.official-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.95rem 0.42rem 0.7rem;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 999px;
+  background: var(--paper-light);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.official-link:hover {
+  background: var(--slate-dark);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.official-icon {
+  width: 16px;
+  height: 16px;
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.icon-steam { --icon: url('assets/icon-steam.svg'); }
+.icon-squareenix { --icon: url('assets/icon-squareenix.svg'); width: 22px; }
+.icon-apple { --icon: url('assets/icon-apple.svg'); }
+.icon-switch { --icon: url('assets/icon-nintendoswitch.svg'); }
+
+.official-arrow {
+  font-size: 0.72rem;
+  opacity: 0.6;
+}
+
+.about-spec-item dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal-dark);
+  margin-bottom: 0.25rem;
+}
+
+.about-spec-item dd {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.release-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .release-box {
-  background: rgba(250, 246, 238, 0.94);
-  border: 2.5px solid var(--border-ink);
-  border-radius: 24px;
-  padding: 1.15rem 1.1rem;
-  box-shadow: 0 6px 20px rgba(56, 46, 36, 0.14);
+  width: 100%;
+  background: rgba(250, 246, 238, 0.92);
+  border: 2px solid var(--border-ink);
+  border-radius: 20px;
+  padding: 1rem 1.05rem;
+  box-shadow: 0 6px 18px rgba(56, 46, 36, 0.12);
+}
+
+.gamecard-stage {
+  position: relative;
+  width: 100%;
+  height: 244px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: -0.35rem 0 0.35rem;
+}
+
+.gamecard-3d-canvas {
+  width: 260px;
+  height: 232px;
+  display: block;
+  touch-action: none;
+}
+
+.gamecard-shadow {
+  width: 112px;
+  height: 14px;
+  margin-top: -16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(35, 28, 22, 0.26) 0%, transparent 72%);
+  pointer-events: none;
 }
 
 .release-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1.5px dotted rgba(87, 78, 71, 0.35);
+}
+
+.release-ver-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.18rem;
+}
+
+.release-ver {
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.release-build {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-soft);
 }
 
 .release-kicker {
-  font-size: 0.74rem;
+  display: block;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--ink-soft);
 }
 
 .release-status {
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  padding: 0.16rem 0.55rem;
+  padding: 0.16rem 0.52rem;
   border-radius: 999px;
   background: var(--teal-dark);
   color: #fff;
 }
 
-.release-banner {
-  margin-bottom: 1rem;
-}
-
-.release-banner .equip-cap {
-  width: 52px;
-  font-size: 0.84rem;
-}
-
-.release-banner .equip-top {
-  padding: 0.42rem 0.95rem 0.38rem 0.8rem;
-  font-size: 0.88rem;
-}
-
-.release-banner .equip-bottom {
-  padding: 0.45rem 0.95rem 0.48rem 0.8rem;
-  font-size: 0.76rem;
-}
-
 .release-notes {
-  margin: 0;
-  padding-left: 1.1rem;
+  margin: 0 0 0.85rem;
+  padding-left: 1.05rem;
   display: flex;
   flex-direction: column;
-  gap: 0.48rem;
-  font-size: 0.82rem;
+  gap: 0.38rem;
+  font-size: 0.8rem;
   color: var(--ink-soft);
-  line-height: 1.48;
+  line-height: 1.45;
 }
 
 .release-actions {
@@ -1492,6 +1626,60 @@ code {
 }
 
 /* =========================================================
+   GAMEPLAY ON PS VITA (3D TOUCHSCREEN & REAR TOUCHPAD DEMO)
+   ========================================================= */
+.gameplay-section {
+  background-color: #f3ecde;
+  background-image:
+    radial-gradient(rgba(130, 110, 88, 0.06) 1px, transparent 0),
+    linear-gradient(180deg, #f5efe2 0%, #ede4d2 100%);
+  background-size: 16px 16px, 100% 100%;
+  padding-bottom: 3.5rem;
+}
+
+.gameplay-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.4rem clamp(1.25rem, 3vw, 2.5rem) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gameplay-stage-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(920px, 96vw);
+  margin: 0.2rem 0 0.85rem;
+}
+
+.gameplay-3d-canvas {
+  width: 100%;
+  height: clamp(340px, 44vw, 500px);
+  display: block;
+}
+
+.gameplay-mode-bar {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.gp-mode-btn {
+  width: auto;
+  min-width: 245px;
+  padding-right: 1.4rem;
+}
+
+.gp-mode-btn .camp-text {
+  padding-right: 4px;
+}
+
+/* =========================================================
    SCREENSHOTS SECTION (COESA COM A UI EM PAPEL DO JOGO)
    ========================================================= */
 .screenshots-section {
@@ -1619,19 +1807,37 @@ code {
 
 /* FOOTER */
 .site-footer {
-  background: #231e36;
-  color: #c7c0d4;
-  padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
+  position: relative;
+  overflow: hidden;
+  background: #1c182c;
+  color: #d6d0e0;
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
   font-size: 0.82rem;
 }
 
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(28, 24, 44, 0.72) 0%, rgba(28, 24, 44, 0.88) 100%),
+    url('assets/Prints/03-Ancient-Hill.png') center 45% / cover no-repeat;
+  opacity: 0.32;
+  filter: saturate(0.85);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .footer-inner {
+  position: relative;
+  z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.1rem 1.5rem;
 }
 
 .footer-inner p {
@@ -1931,4 +2137,303 @@ code {
 #steamDropCard.is-drop {
   outline: 2px dashed var(--ink-soft);
   outline-offset: 3px;
+}
+
+.header-credit-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
+  transition: opacity 0.16s ease;
+}
+
+.header-credit-link:hover {
+  opacity: 0.72;
+}
+
+@media (max-width: 820px) {
+  .about-official-links {
+    justify-content: center;
+  }
+}
+
+.footer-disclaimer {
+  flex-basis: 100%;
+  margin-top: 0.4rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.footer-disclaimer p {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  opacity: 0.62;
+}
+
+/* =========================================================
+   TRANSFER PROGRESS SECTION (PC / MAC / SWITCH -> PS VITA)
+   ========================================================= */
+.saves-section {
+  background:
+    radial-gradient(rgba(130, 110, 88, 0.06) 1px, transparent 0),
+    linear-gradient(180deg, #f5efe3 0%, #ede4d3 100%);
+  background-size: 16px 16px, 100% 100%;
+  padding-bottom: 3.2rem;
+}
+
+.saves-workspace {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.75rem clamp(1.25rem, 3vw, 2.5rem) 0.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px 340px;
+  gap: 2rem;
+  align-items: start;
+}
+
+.save-plat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.9rem 0 0.75rem;
+}
+
+.save-plat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.44rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-ink);
+  background: var(--paper-light);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.save-plat-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(87, 78, 71, 0.1);
+}
+
+.save-plat-btn.is-active {
+  background: linear-gradient(90deg, var(--teal-dark) 0%, var(--teal-light) 100%);
+  color: #fff;
+  border-color: #1f4c55;
+}
+
+.save-plat-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.save-plat-btn.is-active .save-plat-icon.is-mono {
+  filter: brightness(0) invert(1);
+}
+
+.save-path-hint {
+  margin: 0 0 0.9rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(87, 78, 71, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  word-break: break-all;
+}
+
+.save-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  border: 2px dashed rgba(87, 78, 71, 0.48);
+  background: rgba(250, 246, 238, 0.86);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.save-dropzone.is-drop {
+  border-color: var(--teal-dark);
+  background: rgba(37, 90, 100, 0.08);
+}
+
+.save-drop-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.save-drop-copy strong {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.save-drop-copy span {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.save-result-box {
+  margin-top: 1rem;
+  padding: 1rem 1.15rem;
+  border-radius: 18px;
+  border: 2px solid var(--teal-dark);
+  background: var(--paper-light);
+}
+
+.save-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.save-result-head strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+
+.save-result-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--teal-dark);
+}
+
+.save-drop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.save-verify-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.7rem;
+  padding-top: 0.65rem;
+  border-top: 1.5px dotted rgba(87, 78, 71, 0.3);
+}
+
+.save-v-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(87, 78, 71, 0.12);
+  color: var(--ink-soft);
+}
+
+.save-v-pill.is-ok {
+  background: rgba(89, 185, 116, 0.2);
+  color: #1f6b3a;
+}
+
+.save-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+.save-slot-card {
+  padding: 0.65rem 0.78rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(87, 78, 71, 0.28);
+  background: rgba(244, 238, 226, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.save-slot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.save-slot-top strong {
+  color: var(--teal-dark);
+  font-family: var(--font-mono);
+}
+
+.save-slot-time {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.save-slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.73rem;
+  color: var(--ink-soft);
+}
+
+.save-slot-party {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.save-slot-date {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-faint);
+}
+
+.save-vita-dest {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+
+.save-ref-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.65rem;
+  border-top: 1.5px dotted rgba(87, 78, 71, 0.35);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.save-ref-links a {
+  color: var(--teal-dark);
+  text-decoration: none;
+}
+
+.save-ref-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 960px) {
+  .saves-workspace {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .save-dropzone {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
