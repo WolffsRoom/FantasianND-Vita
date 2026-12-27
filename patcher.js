@@ -153,9 +153,9 @@
   let C = null, steam = null, verificando = false, pasta = null, obra = null, fase = 'parado', andamento = null, linhas = [];
   const motor = async () => (C ||= await import('./motor/conversor.js'));
 
-  // ---- pasta da Steam (com feedback imediato, caminho completo e animação progressiva) ----
+  // ---- pasta da Steam (feedback imediato, sem travar, análise gradual em tempo real) ----
   const alvo = $('steamDropCard');
-  const cede = () => new Promise((ok) => setTimeout(ok, 0));
+  const frame = () => new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 0)));
   const cartao = (nome, ok, estado, scanning = false) => {
     const c = document.querySelector(`#steamChecklist [data-file="${nome}"]`), e = c.querySelector('.status-state');
     c.classList.toggle('is-ok', ok === true);
@@ -180,137 +180,156 @@
     for (const [n, x] of [['bundles', steam.bundles], ['audio', steam.audio], ['movies', steam.video]]) cartao(n, x[0] === x[1], par(x));
   }
 
-  function caminhoCompletoDe(lista, nomeBase) {
-    for (const { caminho } of lista) {
-      const c = caminho.replace(/\\/g, '/');
-      const idx = c.toLowerCase().indexOf('/packa/');
-      if (idx !== -1) return c.slice(0, idx + 6).replace(/\//g, '\\');
-    }
-    return nomeBase || (lista[0]?.caminho.split('/')[0] || '');
-  }
-
-  async function verificaProgressivo(lista, nomeBase) {
-    const m = await motor();
-    const I = await m.indice();
-    mostraCaminho(caminhoCompletoDe(lista, nomeBase));
-
-    // Prepara contagem total por categoria para ir acendendo cada card conforme analisa
+  function criaEstadoScan(I) {
     const som = (n) => n.startsWith('wav/'), vid = (n) => n.startsWith('mp4/');
     let totB = 0, totA = 0, totV = 0;
     I.nome.forEach((n) => { if (som(n)) totA++; else if (vid(n)) totV++; else totB++; });
-
-    const arq = new Array(I.nome.length);
-    let exe = '', outro = 0, okB = 0, okA = 0, okV = 0;
-    let exeMarked = false;
-
-    const LOTE = 1800;
-    for (let k = 0; k < lista.length; k += LOTE) {
-      const fim = Math.min(lista.length, k + LOTE);
-      for (let j = k; j < fim; j += 1) {
-        const { caminho, arquivo } = lista[j];
-        const c = caminho.replace(/\\/g, '/');
-        const mm = /(?:^|\/)packA\/([^/]+\/[^/]+)$/i.exec(c);
-        if (mm) {
-          const i = I.num.get(mm[1].toLowerCase());
-          if (i !== undefined) {
-            if (arquivo.size === I.fonte[i]) {
-              if (!arq[i]) {
-                arq[i] = arquivo;
-                const nm = I.nome[i];
-                if (som(nm)) okA++; else if (vid(nm)) okV++; else okB++;
-              }
-            } else outro++;
-          }
-        } else if (/\.exe$/i.test(c) && !/crash/i.test(c) && c.split('/').length <= 2) {
-          exe = c.split('/').pop();
-        }
-      }
-
-      // Atualiza os 4 cartões ao vivo durante a varredura
-      if (exe && !exeMarked) {
-        exeMarked = true;
-        document.querySelector('#steamChecklist [data-file="exe"] strong').textContent = exe;
-        cartao('exe', true, 'OK', false);
-      }
-      cartao('bundles', okB === totB ? true : null, `${okB.toLocaleString()} / ${totB.toLocaleString()}`, okB < totB);
-      cartao('audio', okA === totA ? true : null, `${okA.toLocaleString()} / ${totA.toLocaleString()}`, okA < totA);
-      cartao('movies', okV === totV ? true : null, `${okV.toLocaleString()} / ${totV.toLocaleString()}`, okV < totV);
-      await cede();
-    }
-
-    const tem = okB + okA + okV;
     return {
-      ok: tem === I.nome.length,
-      vazio: !tem && !outro,
-      falta: I.nome.length - tem,
-      outro,
-      exe,
-      audio: [okA, totA],
-      video: [okV, totV],
-      bundles: [okB, totB],
-      arquivos: arq,
+      I, som, vid, totB, totA, totV,
+      arq: new Array(I.nome.length),
+      exe: '', outro: 0, okB: 0, okA: 0, okV: 0,
+      doneExe: false, doneB: false, doneA: false, doneV: false,
+      caminhoPackA: '',
     };
   }
 
-  // Varredura rápida e assíncrona via FileSystemDirectoryHandle (mostra progresso imediato!)
-  async function varreHandle(rootHandle) {
-    mostraCaminho(rootHandle.name);
-    const L = [];
-    let vistos = 0;
+  function registraArquivo(st, caminho, arquivo) {
+    const c = caminho.replace(/\\/g, '/');
+    if (!st.caminhoPackA) {
+      const idx = c.toLowerCase().indexOf('/packa/');
+      if (idx !== -1) {
+        st.caminhoPackA = c.slice(0, idx + 6).replace(/\//g, '\\');
+        mostraCaminho(st.caminhoPackA);
+      }
+    }
+    const mm = /(?:^|\/)packA\/([^/]+\/[^/]+)$/i.exec(c);
+    if (mm) {
+      const i = st.I.num.get(mm[1].toLowerCase());
+      if (i !== undefined) {
+        if (arquivo.size === st.I.fonte[i]) {
+          if (!st.arq[i]) {
+            st.arq[i] = arquivo;
+            const nm = st.I.nome[i];
+            if (st.som(nm)) st.okA++; else if (st.vid(nm)) st.okV++; else st.okB++;
+          }
+        } else st.outro++;
+      }
+    } else if (/\.exe$/i.test(c) && !/crash/i.test(c) && c.split('/').length <= 2) {
+      st.exe = c.split('/').pop();
+    }
+  }
+
+  function pintaProgresso(st) {
+    if (st.exe && !st.doneExe) {
+      st.doneExe = true;
+      document.querySelector('#steamChecklist [data-file="exe"] strong').textContent = st.exe;
+      cartao('exe', true, 'OK', false);
+      playConfirm();
+    }
+    const bOk = st.okB === st.totB && st.totB > 0;
+    const aOk = st.okA === st.totA && st.totA > 0;
+    const vOk = st.okV === st.totV && st.totV > 0;
+    if (bOk && !st.doneB) { st.doneB = true; playConfirm(); }
+    if (aOk && !st.doneA) { st.doneA = true; playConfirm(); }
+    if (vOk && !st.doneV) { st.doneV = true; playConfirm(); }
+
+    cartao('bundles', bOk ? true : null, `${st.okB.toLocaleString()} / ${st.totB.toLocaleString()}`, !bOk);
+    cartao('audio', aOk ? true : null, `${st.okA.toLocaleString()} / ${st.totA.toLocaleString()}`, !aOk);
+    cartao('movies', vOk ? true : null, `${st.okV.toLocaleString()} / ${st.totV.toLocaleString()}`, !vOk);
+  }
+
+  function finalizaEstado(st) {
+    const tem = st.okB + st.okA + st.okV;
+    return {
+      ok: tem === st.I.nome.length,
+      vazio: !tem && !st.outro,
+      falta: st.I.nome.length - tem,
+      outro: st.outro,
+      exe: st.exe,
+      audio: [st.okA, st.totA],
+      video: [st.okV, st.totV],
+      bundles: [st.okB, st.totB],
+      arquivos: st.arq,
+    };
+  }
+
+  // Varredura assíncrona em tempo real via FileSystemDirectoryHandle (sem travar a tela!)
+  async function analisaHandle(rootHandle, st) {
+    mostraCaminho(`${rootHandle.name}\\...`);
     let ultimoPaint = performance.now();
 
     async function anda(dir, pref) {
+      // Ordena subpastas para validar primeiro raiz (.exe), depois bundles, wav e mp4
+      const pastas = [];
       for await (const [nome, h] of dir.entries()) {
         if (h.kind === 'file') {
           const f = await h.getFile();
-          L.push({ caminho: `${pref}${nome}`, arquivo: f });
-          vistos += 1;
+          registraArquivo(st, `${pref}${nome}`, f);
           const now = performance.now();
-          if (now - ultimoPaint > 110) {
+          if (now - ultimoPaint > 55) {
             ultimoPaint = now;
-            if (/\.exe$/i.test(nome) && !/crash/i.test(nome) && !pref.includes('/', pref.indexOf('/') + 1)) {
-              document.querySelector('#steamChecklist [data-file="exe"] strong').textContent = nome;
-              cartao('exe', true, 'OK', false);
-            }
-            cartao('bundles', null, `${vistos.toLocaleString()}...`, true);
-            await cede();
+            pintaProgresso(st);
+            await frame();
           }
-        } else {
-          // Pula pastas gigantes irrelevantes (ex: BackUpThisFolder)
-          if (/backupthisfolder/i.test(nome)) continue;
-          const prox = `${pref}${nome}/`;
-          if (nome.toLowerCase() === 'packa') {
-            mostraCaminho(`${pref}${nome}`.replace(/\//g, '\\'));
-          }
-          await anda(h, prox);
+        } else if (!/backupthisfolder/i.test(nome)) {
+          pastas.push([nome, h]);
         }
       }
+      pastas.sort((a, b) => a[0].localeCompare(b[0]));
+      for (const [nome, h] of pastas) {
+        if (nome.toLowerCase() === 'packa') {
+          mostraCaminho(`${pref}${nome}`.replace(/\//g, '\\'));
+          await frame();
+        }
+        await anda(h, `${pref}${nome}/`);
+        pintaProgresso(st);
+        await frame();
+      }
     }
+
     await anda(rootHandle, `${rootHandle.name}/`);
-    return L;
+    pintaProgresso(st);
+    return finalizaEstado(st);
   }
 
-  async function verifica(pega, nomeInicial = '') {
+  // Varredura gradual para drag & drop / fallback FileList
+  async function analisaLista(lista, st, nomeBase) {
+    if (nomeBase) mostraCaminho(nomeBase);
+    const LOTE = 450;
+    for (let k = 0; k < lista.length; k += LOTE) {
+      const fim = Math.min(lista.length, k + LOTE);
+      for (let j = k; j < fim; j += 1) {
+        registraArquivo(st, lista[j].caminho, lista[j].arquivo);
+      }
+      pintaProgresso(st);
+      await frame();
+    }
+    return finalizaEstado(st);
+  }
+
+  async function iniciaVerificacao(executor, nomeInicial = '') {
     if (fase === 'rodando') return;
     if (location.protocol === 'file:') {
       showToast(t('err_file_proto'));
       return;
     }
     verificando = true;
-    if (nomeInicial) mostraCaminho(nomeInicial);
+    mostraCaminho(nomeInicial || '...');
     ['exe', 'bundles', 'audio', 'movies'].forEach((n) => cartao(n, null, t('state_scanning'), true));
     mostraSteam();
-    await cede();
+    await frame(); // Garante pintura imediata antes de iniciar a leitura!
 
     try {
       const m = await motor();
-      const L = await pega(m);
-      if (!L.length) { verificando = false; mostraSteam(); return; }
-      steam = await verificaProgressivo(L, nomeInicial);
+      const I = await m.indice();
+      const st = criaEstadoScan(I);
+      steam = await executor(m, st);
       verificando = false;
       mostraSteam();
-      if (steam.ok) playComplete();
-      showToast(steam.ok ? t('toast_steam_ok') : steam.vazio ? t('toast_steam_bad') : steam.outro ? usa('toast_steam_other', { n: steam.outro.toLocaleString() }) : usa('toast_steam_part', { n: steam.falta.toLocaleString() }));
+      if (steam && steam.ok) playComplete();
+      if (steam) {
+        showToast(steam.ok ? t('toast_steam_ok') : steam.vazio ? t('toast_steam_bad') : steam.outro ? usa('toast_steam_other', { n: steam.outro.toLocaleString() }) : usa('toast_steam_part', { n: steam.falta.toLocaleString() }));
+      }
     } catch (e) {
       verificando = false;
       steam = null;
@@ -325,7 +344,7 @@
     if (window.showDirectoryPicker) {
       try {
         const h = await window.showDirectoryPicker({ id: 'fnd-steam', mode: 'read' });
-        await verifica(() => varreHandle(h), h.name);
+        await iniciaVerificacao((_m, st) => analisaHandle(h, st), h.name);
         return;
       } catch (e) {
         if (e?.name === 'AbortError') return;
@@ -339,15 +358,25 @@
     const f = escolha.files;
     if (f.length) {
       const base = (f[0].webkitRelativePath || '').split('/')[0];
-      verifica((m) => m.daEntrada(f), base);
+      iniciaVerificacao((m, st) => analisaLista(m.daEntrada(f), st, base), base);
     }
   });
 
   window.addEventListener('dragover', (e) => e.preventDefault()); window.addEventListener('drop', (e) => e.preventDefault());
   ['dragenter', 'dragover'].forEach((n) => alvo.addEventListener(n, () => alvo.classList.add('is-drop'))); ['dragleave', 'drop'].forEach((n) => alvo.addEventListener(n, () => alvo.classList.remove('is-drop')));
   alvo.addEventListener('drop', (e) => {
-    const it = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
-    if (it.length) verifica((m) => m.doArrasto(it), it[0].name || '');
+    const items = [...e.dataTransfer.items];
+    // Usa FileSystemDirectoryHandle quando disponível no drag & drop (muito mais rápido e gradual!)
+    if (items.length && items[0].getAsFileSystemHandle) {
+      items[0].getAsFileSystemHandle().then((h) => {
+        if (h && h.kind === 'directory') {
+          iniciaVerificacao((_m, st) => analisaHandle(h, st), h.name);
+        }
+      }).catch(() => {});
+      return;
+    }
+    const it = items.map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
+    if (it.length) iniciaVerificacao(async (m, st) => analisaLista(await m.doArrasto(it), st, it[0].name || ''), it[0].name || '');
   });
 
   // ---- baixar apenas os arquivos de tradução (idiomas/) ----
