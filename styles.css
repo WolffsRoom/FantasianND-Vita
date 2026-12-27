@@ -1020,6 +1020,72 @@ code {
   box-shadow: 0 0 0 4px rgba(37, 90, 100, 0.2);
 }
 
+/* Barra e pulso de animação durante a verificação da pasta Steam */
+#steamDropCard.is-scanning .equip-body {
+  position: relative;
+}
+
+#steamDropCard.is-scanning .equip-top {
+  background: linear-gradient(90deg, var(--teal-dark) 0%, #3a8492 45%, #71a9b0 55%, var(--teal-dark) 100%);
+  background-size: 220% 100%;
+  animation: scanShimmer 1.35s linear infinite;
+}
+
+@keyframes scanShimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -120% 0; }
+}
+
+.status-card {
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.status-card.is-scanning .status-top {
+  background: linear-gradient(90deg, #3f3b38 0%, #5e6a6e 50%, #3f3b38 100%);
+  background-size: 200% 100%;
+  animation: scanShimmer 1.2s linear infinite;
+}
+
+.status-card.is-ok {
+  border-color: var(--teal-dark);
+  box-shadow: 0 4px 12px rgba(37, 90, 100, 0.18);
+  animation: cardOkPop 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cardOkPop {
+  0% { transform: scale(0.985); }
+  55% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+.status-card.is-bad .status-top {
+  background: linear-gradient(90deg, #7c3535 0%, #b56565 100%);
+}
+
+.lang-actions-bar {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.lang-actions-right {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.path-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink);
+  outline: none;
+  padding: 0;
+  text-overflow: ellipsis;
+}
+
 .mono-path {
   font-family: var(--font-mono);
   font-size: 0.75rem;

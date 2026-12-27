@@ -9,6 +9,11 @@
       btn_select_steam: 'Select folder', steam_checking: 'CHECKING...', steam_missing: 'NOT FOUND', steam_incomplete: 'INCOMPLETE', steam_verified: 'VERIFIED',
       steam_path_hint: 'Expected folder: C:\\Program Files (x86)\\Steam\\steamapps\\common\\FANTASIAN Neo Dimension',
       err_file_proto: 'Open the site using START-PATCHER.bat (http://localhost) so the browser can run the converter.',
+      btn_dl_langs_only: '↓ Download translations only',
+      dl_langs_none: 'Select at least one fan translation first.',
+      dl_langs_busy: 'Saving translations ({a}/{b})...',
+      dl_langs_done: 'Translations saved! Copy the idiomas folder to ux0:data/FANTASIAN/idiomas/.',
+      state_scanning: 'Scanning...',
       state_pending: 'Pending', state_missing: 'Missing', 
       toast_steam_ok: 'Steam files verified.', toast_steam_bad: 'This folder does not contain the game files.', toast_steam_part: '{n} files are missing. Verify the game files in Steam and try again.',
       log_title: 'Conversion log', btn_run_sim: '▶ Start conversion', btn_resume: '▶ Resume', btn_stop: '■ Stop', log_ready: 'Select the Steam folder, then start the conversion.',
@@ -22,6 +27,11 @@
       btn_select_steam: 'Selecionar pasta', steam_checking: 'VERIFICANDO...', steam_missing: 'NÃO ENCONTRADO', steam_incomplete: 'INCOMPLETO', steam_verified: 'VERIFICADO',
       steam_path_hint: 'Pasta esperada: C:\\Program Files (x86)\\Steam\\steamapps\\common\\FANTASIAN Neo Dimension',
       err_file_proto: 'Abra o site usando o START-PATCHER.bat (http://localhost) para o navegador liberar o conversor.',
+      btn_dl_langs_only: '↓ Baixar apenas tradução',
+      dl_langs_none: 'Selecione pelo menos uma tradução primeiro.',
+      dl_langs_busy: 'Salvando tradução ({a}/{b})...',
+      dl_langs_done: 'Tradução salva! Copie a pasta idiomas para ux0:data/FANTASIAN/idiomas/.',
+      state_scanning: 'Analisando...',
       state_pending: 'Pendente', state_missing: 'Faltando', 
       toast_steam_ok: 'Arquivos da Steam verificados.', toast_steam_bad: 'Esta pasta não contém os arquivos do jogo.', toast_steam_part: 'Faltam {n} arquivos. Verifique a integridade do jogo na Steam e tente de novo.',
       log_title: 'Registro da conversão', btn_run_sim: '▶ Iniciar conversão', btn_resume: '▶ Continuar', btn_stop: '■ Parar', log_ready: 'Selecione a pasta da Steam e inicie a conversão.',
@@ -35,6 +45,11 @@
       btn_select_steam: 'Seleccionar carpeta', steam_checking: 'COMPROBANDO...', steam_missing: 'NO ENCONTRADO', steam_incomplete: 'INCOMPLETO', steam_verified: 'VERIFICADO',
       steam_path_hint: 'Carpeta esperada: C:\\Program Files (x86)\\Steam\\steamapps\\common\\FANTASIAN Neo Dimension',
       err_file_proto: 'Abre el sitio con START-PATCHER.bat (http://localhost) para que el navegador pueda ejecutar el conversor.',
+      btn_dl_langs_only: '↓ Descargar solo traducciones',
+      dl_langs_none: 'Selecciona al menos una traducción primero.',
+      dl_langs_busy: 'Guardando traducciones ({a}/{b})...',
+      dl_langs_done: '¡Traducciones guardadas! Copia la carpeta idiomas a ux0:data/FANTASIAN/idiomas/.',
+      state_scanning: 'Analizando...',
       state_pending: 'Pendiente', state_missing: 'Falta', 
       toast_steam_ok: 'Archivos de Steam verificados.', toast_steam_bad: 'Esta carpeta no contiene los archivos del juego.', toast_steam_part: 'Faltan {n} archivos. Verifica los archivos del juego en Steam e inténtalo de nuevo.',
       log_title: 'Registro de conversión', btn_run_sim: '▶ Iniciar conversión', btn_resume: '▶ Continuar', btn_stop: '■ Detener', log_ready: 'Selecciona la carpeta de Steam e inicia la conversión.',
@@ -48,6 +63,11 @@
       btn_select_steam: 'Ordner wählen', steam_checking: 'WIRD GEPRÜFT...', steam_missing: 'NICHT GEFUNDEN', steam_incomplete: 'UNVOLLSTÄNDIG', steam_verified: 'GEPRÜFT',
       steam_path_hint: 'Erwarteter Ordner: C:\\Program Files (x86)\\Steam\\steamapps\\common\\FANTASIAN Neo Dimension',
       err_file_proto: 'Öffne die Seite über START-PATCHER.bat (http://localhost), damit der Browser den Konverter ausführen kann.',
+      btn_dl_langs_only: '↓ Nur Übersetzungen laden',
+      dl_langs_none: 'Wähle zuerst mindestens eine Übersetzung aus.',
+      dl_langs_busy: 'Speichere Übersetzungen ({a}/{b})...',
+      dl_langs_done: 'Übersetzungen gespeichert! Kopiere den Ordner idiomas nach ux0:data/FANTASIAN/idiomas/.',
+      state_scanning: 'Prüfe...',
       state_pending: 'Ausstehend', state_missing: 'Fehlt', 
       toast_steam_ok: 'Steam-Dateien geprüft.', toast_steam_bad: 'Dieser Ordner enthält die Spieldateien nicht.', toast_steam_part: '{n} Dateien fehlen. Prüfe die Spieldateien in Steam und versuche es erneut.',
       log_title: 'Konvertierungsprotokoll', btn_run_sim: '▶ Konvertierung starten', btn_resume: '▶ Fortsetzen', btn_stop: '■ Stoppen', log_ready: 'Wähle den Steam-Ordner und starte die Konvertierung.',
@@ -61,6 +81,11 @@
       btn_select_steam: 'Seleziona cartella', steam_checking: 'VERIFICA...', steam_missing: 'NON TROVATO', steam_incomplete: 'INCOMPLETO', steam_verified: 'VERIFICATO',
       steam_path_hint: 'Cartella prevista: C:\\Program Files (x86)\\Steam\\steamapps\\common\\FANTASIAN Neo Dimension',
       err_file_proto: 'Apri il sito tramite START-PATCHER.bat (http://localhost) per consentire al browser di eseguire il convertitore.',
+      btn_dl_langs_only: '↓ Scarica solo traduzioni',
+      dl_langs_none: 'Seleziona prima almeno una traduzione.',
+      dl_langs_busy: 'Salvataggio traduzioni ({a}/{b})...',
+      dl_langs_done: 'Traduzioni salvate! Copia la cartella idiomas in ux0:data/FANTASIAN/idiomas/.',
+      state_scanning: 'Analisi...',
       state_pending: 'In attesa', state_missing: 'Mancante', 
       toast_steam_ok: 'File di Steam verificati.', toast_steam_bad: 'Questa cartella non contiene i file del gioco.', toast_steam_part: 'Mancano {n} file. Verifica i file del gioco su Steam e riprova.',
       log_title: 'Registro di conversione', btn_run_sim: '▶ Avvia conversione', btn_resume: '▶ Riprendi', btn_stop: '■ Ferma', log_ready: 'Seleziona la cartella di Steam e avvia la conversione.',
@@ -74,6 +99,11 @@
       btn_select_steam: 'Выбрать папку', steam_checking: 'ПРОВЕРКА...', steam_missing: 'НЕ НАЙДЕНО', steam_incomplete: 'НЕПОЛНАЯ', steam_verified: 'ПРОВЕРЕНО',
       steam_path_hint: 'Ожидаемая папка: C:\\Program Files (x86)\\Steam\\steamapps\\common\\FANTASIAN Neo Dimension',
       err_file_proto: 'Откройте сайт через START-PATCHER.bat (http://localhost), чтобы браузер смог запустить конвертер.',
+      btn_dl_langs_only: '↓ Скачать только переводы',
+      dl_langs_none: 'Сначала выберите хотя бы один перевод.',
+      dl_langs_busy: 'Сохранение переводов ({a}/{b})...',
+      dl_langs_done: 'Переводы сохранены! Скопируйте папку idiomas в ux0:data/FANTASIAN/idiomas/.',
+      state_scanning: 'Проверка...',
       state_pending: 'Ожидание', state_missing: 'Нет файлов', 
       toast_steam_ok: 'Файлы Steam проверены.', toast_steam_bad: 'В этой папке нет файлов игры.', toast_steam_part: 'Не хватает файлов: {n}. Проверьте целостность игры в Steam и повторите.',
       log_title: 'Журнал конвертации', btn_run_sim: '▶ Начать конвертацию', btn_resume: '▶ Продолжить', btn_stop: '■ Остановить', log_ready: 'Выберите папку Steam и начните конвертацию.',
@@ -87,6 +117,11 @@
       btn_select_steam: 'フォルダを選択', steam_checking: '確認中...', steam_missing: '見つかりません', steam_incomplete: 'ファイル不足', steam_verified: '確認済み',
       steam_path_hint: '対象フォルダ: C:\\Program Files (x86)\\Steam\\steamapps\\common\\FANTASIAN Neo Dimension',
       err_file_proto: 'ブラウザで変換を実行するため、START-PATCHER.bat (http://localhost) から開いてください。',
+      btn_dl_langs_only: '↓ 翻訳ファイルのみ保存',
+      dl_langs_none: '先に翻訳を1つ以上選択してください。',
+      dl_langs_busy: '翻訳を保存中 ({a}/{b})...',
+      dl_langs_done: '翻訳を保存しました！idiomas フォルダを ux0:data/FANTASIAN/idiomas/ にコピーしてください。',
+      state_scanning: '確認中...',
       state_pending: '未確認', state_missing: '不足', 
       toast_steam_ok: 'Steamファイルを確認しました。', toast_steam_bad: 'このフォルダにゲームのファイルがありません。', toast_steam_part: '{n} 個のファイルが不足しています。Steamでファイルの整合性を確認してください。',
       log_title: '変換ログ', btn_run_sim: '▶ 変換を開始', btn_resume: '▶ 再開', btn_stop: '■ 停止', log_ready: 'Steamフォルダを選択して変換を開始してください。',
@@ -118,14 +153,22 @@
   let C = null, steam = null, verificando = false, pasta = null, obra = null, fase = 'parado', andamento = null, linhas = [];
   const motor = async () => (C ||= await import('./motor/conversor.js'));
 
-  // ---- pasta da Steam ----
-  const cartao = (nome, ok, estado) => {
+  // ---- pasta da Steam (com feedback imediato, caminho completo e animação progressiva) ----
+  const alvo = $('steamDropCard');
+  const cede = () => new Promise((ok) => setTimeout(ok, 0));
+  const cartao = (nome, ok, estado, scanning = false) => {
     const c = document.querySelector(`#steamChecklist [data-file="${nome}"]`), e = c.querySelector('.status-state');
-    c.classList.toggle('is-ok', ok === true); c.classList.toggle('is-bad', ok === false);
-    if (ok === null) { e.dataset.i18n = 'state_pending'; e.textContent = t('state_pending'); } else { delete e.dataset.i18n; e.textContent = estado; }
+    c.classList.toggle('is-ok', ok === true);
+    c.classList.toggle('is-bad', ok === false);
+    c.classList.toggle('is-scanning', Boolean(scanning));
+    if (ok === null && !scanning) { e.dataset.i18n = 'state_pending'; e.textContent = t('state_pending'); }
+    else { delete e.dataset.i18n; e.textContent = estado; }
   };
   const seloDiz = (k) => { selo.dataset.i18n = k; selo.textContent = t(k); };
+  const mostraCaminho = (txt) => { campo.value = txt; campo.title = txt; };
+
   function mostraSteam() {
+    alvo.classList.toggle('is-scanning', verificando);
     if (verificando) return seloDiz('steam_checking');
     if (!steam) { seloDiz('steam_waiting'); ['exe', 'bundles', 'audio', 'movies'].forEach((n) => cartao(n, null)); return; }
     if (steam.vazio) { seloDiz('steam_missing'); ['exe', 'bundles', 'audio', 'movies'].forEach((n) => cartao(n, false, t('state_missing'))); return; }
@@ -136,25 +179,217 @@
     else if (steam.ok) document.querySelector('#steamChecklist [data-file="exe"] strong').textContent = 'FantasianND_Data';
     for (const [n, x] of [['bundles', steam.bundles], ['audio', steam.audio], ['movies', steam.video]]) cartao(n, x[0] === x[1], par(x));
   }
-  async function verifica(pega) {
+
+  function caminhoCompletoDe(lista, nomeBase) {
+    for (const { caminho } of lista) {
+      const c = caminho.replace(/\\/g, '/');
+      const idx = c.toLowerCase().indexOf('/packa/');
+      if (idx !== -1) return c.slice(0, idx + 6).replace(/\//g, '\\');
+    }
+    return nomeBase || (lista[0]?.caminho.split('/')[0] || '');
+  }
+
+  async function verificaProgressivo(lista, nomeBase) {
+    const m = await motor();
+    const I = await m.indice();
+    mostraCaminho(caminhoCompletoDe(lista, nomeBase));
+
+    // Prepara contagem total por categoria para ir acendendo cada card conforme analisa
+    const som = (n) => n.startsWith('wav/'), vid = (n) => n.startsWith('mp4/');
+    let totB = 0, totA = 0, totV = 0;
+    I.nome.forEach((n) => { if (som(n)) totA++; else if (vid(n)) totV++; else totB++; });
+
+    const arq = new Array(I.nome.length);
+    let exe = '', outro = 0, okB = 0, okA = 0, okV = 0;
+    let exeMarked = false;
+
+    const LOTE = 1800;
+    for (let k = 0; k < lista.length; k += LOTE) {
+      const fim = Math.min(lista.length, k + LOTE);
+      for (let j = k; j < fim; j += 1) {
+        const { caminho, arquivo } = lista[j];
+        const c = caminho.replace(/\\/g, '/');
+        const mm = /(?:^|\/)packA\/([^/]+\/[^/]+)$/i.exec(c);
+        if (mm) {
+          const i = I.num.get(mm[1].toLowerCase());
+          if (i !== undefined) {
+            if (arquivo.size === I.fonte[i]) {
+              if (!arq[i]) {
+                arq[i] = arquivo;
+                const nm = I.nome[i];
+                if (som(nm)) okA++; else if (vid(nm)) okV++; else okB++;
+              }
+            } else outro++;
+          }
+        } else if (/\.exe$/i.test(c) && !/crash/i.test(c) && c.split('/').length <= 2) {
+          exe = c.split('/').pop();
+        }
+      }
+
+      // Atualiza os 4 cartões ao vivo durante a varredura
+      if (exe && !exeMarked) {
+        exeMarked = true;
+        document.querySelector('#steamChecklist [data-file="exe"] strong').textContent = exe;
+        cartao('exe', true, 'OK', false);
+      }
+      cartao('bundles', okB === totB ? true : null, `${okB.toLocaleString()} / ${totB.toLocaleString()}`, okB < totB);
+      cartao('audio', okA === totA ? true : null, `${okA.toLocaleString()} / ${totA.toLocaleString()}`, okA < totA);
+      cartao('movies', okV === totV ? true : null, `${okV.toLocaleString()} / ${totV.toLocaleString()}`, okV < totV);
+      await cede();
+    }
+
+    const tem = okB + okA + okV;
+    return {
+      ok: tem === I.nome.length,
+      vazio: !tem && !outro,
+      falta: I.nome.length - tem,
+      outro,
+      exe,
+      audio: [okA, totA],
+      video: [okV, totV],
+      bundles: [okB, totB],
+      arquivos: arq,
+    };
+  }
+
+  // Varredura rápida e assíncrona via FileSystemDirectoryHandle (mostra progresso imediato!)
+  async function varreHandle(rootHandle) {
+    mostraCaminho(rootHandle.name);
+    const L = [];
+    let vistos = 0;
+    let ultimoPaint = performance.now();
+
+    async function anda(dir, pref) {
+      for await (const [nome, h] of dir.entries()) {
+        if (h.kind === 'file') {
+          const f = await h.getFile();
+          L.push({ caminho: `${pref}${nome}`, arquivo: f });
+          vistos += 1;
+          const now = performance.now();
+          if (now - ultimoPaint > 110) {
+            ultimoPaint = now;
+            if (/\.exe$/i.test(nome) && !/crash/i.test(nome) && !pref.includes('/', pref.indexOf('/') + 1)) {
+              document.querySelector('#steamChecklist [data-file="exe"] strong').textContent = nome;
+              cartao('exe', true, 'OK', false);
+            }
+            cartao('bundles', null, `${vistos.toLocaleString()}...`, true);
+            await cede();
+          }
+        } else {
+          // Pula pastas gigantes irrelevantes (ex: BackUpThisFolder)
+          if (/backupthisfolder/i.test(nome)) continue;
+          const prox = `${pref}${nome}/`;
+          if (nome.toLowerCase() === 'packa') {
+            mostraCaminho(`${pref}${nome}`.replace(/\//g, '\\'));
+          }
+          await anda(h, prox);
+        }
+      }
+    }
+    await anda(rootHandle, `${rootHandle.name}/`);
+    return L;
+  }
+
+  async function verifica(pega, nomeInicial = '') {
     if (fase === 'rodando') return;
     if (location.protocol === 'file:') {
       showToast(t('err_file_proto'));
       return;
     }
-    verificando = true; mostraSteam();
+    verificando = true;
+    if (nomeInicial) mostraCaminho(nomeInicial);
+    ['exe', 'bundles', 'audio', 'movies'].forEach((n) => cartao(n, null, t('state_scanning'), true));
+    mostraSteam();
+    await cede();
+
     try {
-      const m = await motor(), L = await pega(m); if (!L.length) { verificando = false; mostraSteam(); return; }
-      campo.value = L[0].caminho.split('/')[0]; steam = await m.verifica(L); verificando = false; mostraSteam();
-      if (steam.ok) playConfirm(); showToast(steam.ok ? t('toast_steam_ok') : steam.vazio ? t('toast_steam_bad') : steam.outro ? usa('toast_steam_other', { n: steam.outro.toLocaleString() }) : usa('toast_steam_part', { n: steam.falta.toLocaleString() }));
-    } catch (e) { verificando = false; steam = null; mostraSteam(); showToast(frase({ tipo: 'falhou', erro: e })); }
+      const m = await motor();
+      const L = await pega(m);
+      if (!L.length) { verificando = false; mostraSteam(); return; }
+      steam = await verificaProgressivo(L, nomeInicial);
+      verificando = false;
+      mostraSteam();
+      if (steam.ok) playComplete();
+      showToast(steam.ok ? t('toast_steam_ok') : steam.vazio ? t('toast_steam_bad') : steam.outro ? usa('toast_steam_other', { n: steam.outro.toLocaleString() }) : usa('toast_steam_part', { n: steam.falta.toLocaleString() }));
+    } catch (e) {
+      verificando = false;
+      steam = null;
+      mostraSteam();
+      showToast(frase({ tipo: 'falhou', erro: e }));
+    }
   }
-  $('btnSelectSteam').addEventListener('click', () => { playConfirm(); escolha.value = ''; escolha.click(); });
-  escolha.addEventListener('change', () => { const f = escolha.files; if (f.length) verifica((m) => m.daEntrada(f)); });
-  const alvo = $('steamDropCard');
+
+  $('btnSelectSteam').addEventListener('click', async () => {
+    playConfirm();
+    if (location.protocol === 'file:') { showToast(t('err_file_proto')); return; }
+    if (window.showDirectoryPicker) {
+      try {
+        const h = await window.showDirectoryPicker({ id: 'fnd-steam', mode: 'read' });
+        await verifica(() => varreHandle(h), h.name);
+        return;
+      } catch (e) {
+        if (e?.name === 'AbortError') return;
+      }
+    }
+    escolha.value = '';
+    escolha.click();
+  });
+
+  escolha.addEventListener('change', () => {
+    const f = escolha.files;
+    if (f.length) {
+      const base = (f[0].webkitRelativePath || '').split('/')[0];
+      verifica((m) => m.daEntrada(f), base);
+    }
+  });
+
   window.addEventListener('dragover', (e) => e.preventDefault()); window.addEventListener('drop', (e) => e.preventDefault());
   ['dragenter', 'dragover'].forEach((n) => alvo.addEventListener(n, () => alvo.classList.add('is-drop'))); ['dragleave', 'drop'].forEach((n) => alvo.addEventListener(n, () => alvo.classList.remove('is-drop')));
-  alvo.addEventListener('drop', (e) => { const it = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean); if (it.length) verifica((m) => m.doArrasto(it)); });
+  alvo.addEventListener('drop', (e) => {
+    const it = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
+    if (it.length) verifica((m) => m.doArrasto(it), it[0].name || '');
+  });
+
+  // ---- baixar apenas os arquivos de tradução (idiomas/) ----
+  const btnDlLangs = $('btnDownloadLangsOnly');
+  btnDlLangs?.addEventListener('click', async () => {
+    playConfirm();
+    if (location.protocol === 'file:') { showToast(t('err_file_proto')); return; }
+    const selecionados = [...document.querySelectorAll('.lang-list input[data-lang-file]:checked')].map((i) => i.dataset.langFile);
+    if (!selecionados.length) { showToast(t('dl_langs_none')); return; }
+    let dir;
+    try {
+      dir = await window.showDirectoryPicker({ id: 'fnd-idiomas', mode: 'readwrite' });
+    } catch (e) {
+      if (e?.name !== 'AbortError') showToast(t('err_negado'));
+      return;
+    }
+    let pastaIdiomas;
+    try {
+      pastaIdiomas = dir.name.toLowerCase() === 'idiomas' ? dir : await dir.getDirectoryHandle('idiomas', { create: true });
+    } catch {
+      showToast(t('err_negado'));
+      return;
+    }
+    const lista = ['chaves.bin', 'vozes.bin', 'idiomas.idx', 'idiomas.pak', ...selecionados.map((i) => `${i}.bin`)];
+    btnDlLangs.disabled = true;
+    try {
+      for (let i = 0; i < lista.length; i += 1) {
+        btnDlLangs.textContent = usa('dl_langs_busy', { a: i + 1, b: lista.length });
+        const resp = await fetch(`idiomas/${lista[i]}`);
+        if (!resp.ok) throw new Error('rede');
+        const w = await (await pastaIdiomas.getFileHandle(lista[i], { create: true })).createWritable();
+        await resp.body.pipeTo(w);
+      }
+      playComplete();
+      showToast(t('dl_langs_done'));
+    } catch (e) {
+      showToast(porque(e));
+    } finally {
+      btnDlLangs.disabled = false;
+      btnDlLangs.textContent = t('btn_dl_langs_only');
+    }
+  });
 
   // ---- pasta de saida ----
   async function escolheSaida() {
