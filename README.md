@@ -9,7 +9,7 @@
 <p align="center"><em>An unofficial Unity backport by <strong>Wolff's Room</strong></em></p>
 
 <p align="center">
-  <a href="https://wolffsroom.store/FantasianND-Vita/">Website &amp; Web Patcher</a> ·
+  <a href="https://wolffsroom.store/FantasianND-Vita/">Website and Web Patcher</a> ·
   <a href="https://wolffsroom.github.io/WolffsRoomSite/">Wolff's Room</a> ·
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases">Releases</a> ·
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/issues">Report a bug</a> ·
@@ -17,7 +17,6 @@
 </p>
 
 <div align="center">
-  <a href="https://wolffsroom.store/FantasianND-Vita/"><img src="https://img.shields.io/badge/WEBSITE%20%26%20PATCHER-LIVE-00a86b?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website and Web Patcher"></a>
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases"><img src="https://img.shields.io/github/v/release/WolffsRoom/FantasianND-Vita?include_prereleases&style=for-the-badge&color=brightgreen&logo=github" alt="Latest release"></a>
   <a href="https://github.com/WolffsRoom/FantasianND-Vita/releases"><img src="https://img.shields.io/github/downloads/WolffsRoom/FantasianND-Vita/total?style=for-the-badge&color=blue&logo=github" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/VPK-COMING%20SOON-ffc107?style=for-the-badge" alt="VPK coming soon">
@@ -37,7 +36,7 @@
 
 ## Contents
 
-[Teaser](#announcement-teaser) · [About](#about-the-project) · [Screenshots](#screenshots) · [Controls](#controls) · [Languages](#languages) · [Vita adaptations](#vita-adaptations) · [Website & Patcher](#website-and-patcher) · [Installation](#installation) · [Reporting a bug](#reporting-a-bug) · [Tools and workflow](#tools-and-development-workflow) · [Building](docs/BUILDING.md) · [Credits](#credits) · [AI notice](#ai-notice) · [Disclaimer](#disclaimer)
+[Teaser](#announcement-teaser) · [About](#about-the-project) · [Screenshots](#screenshots) · [Controls](#controls) · [Languages](#languages) · [Vita adaptations](#vita-adaptations) · [Website and patcher](#website-and-patcher) · [Installation](#installation) · [Reporting a bug](#reporting-a-bug) · [Tools and workflow](#tools-and-development-workflow) · [Building](docs/BUILDING.md) · [Credits](#credits) · [AI notice](#ai-notice) · [Disclaimer](#disclaimer)
 
 ## About the project
 
@@ -122,7 +121,7 @@ The original game includes English and Japanese. The port adds the text of fan t
 The official project website and browser-based Data Builder are live:
 
 <p align="center">
-  <a href="https://wolffsroom.store/FantasianND-Vita/"><img src="https://img.shields.io/badge/Open%20Website%20%26%20Data%20Builder-wolffsroom.store%2FFantasianND--Vita-003791?style=for-the-badge" alt="Open FANTASIAN Neo Dimension Vita Website and Data Builder"></a>
+  <a href="https://wolffsroom.store/FantasianND-Vita/"><img src="https://img.shields.io/badge/Open%20Website%20and%20Data%20Builder-wolffsroom.store%2FFantasianND--Vita-003791?style=for-the-badge" alt="Open FANTASIAN Neo Dimension Vita Website and Data Builder"></a>
 </p>
 
 > [!NOTE]
